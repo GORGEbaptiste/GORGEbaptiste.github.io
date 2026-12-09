@@ -35,6 +35,9 @@ function ouvrir(chemin, { prenom } = {}) {
       w.matchMedia = () => ({ matches: false });
       w.HTMLElement.prototype.scrollIntoView = () => {};
       w.scrollTo = () => {};
+      // jsdom n'a pas encore showModal/close des boîtes de dialogue
+      w.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+      w.HTMLDialogElement.prototype.close = function () { if (this.open) { this.open = false; this.dispatchEvent(new w.Event('close')); } };
       Object.defineProperty(w.navigator, 'language', { value: 'fr-FR' });
     },
   });
@@ -76,8 +79,15 @@ const attendre = async (cond, ms = 3000) => {
   assert.ok(s.querySelector('iframe[src="demos/major/"]'), 'Major tourne dans son cadre');
   assert.ok(!s.querySelector('[data-action="agent"]').hidden, 'bouton « Voir l’agent » visible pour Major');
   s.querySelector('[data-action="capot"]').click();
-  assert.ok(s.querySelector('.retourne.flip'));
-  assert.match(s.querySelector('.capot pre').textContent, /BOX_DAYS/);
+  const pan = q('dialog.panneau');
+  assert.ok(pan.open, 'le panneau s’ouvre');
+  assert.match(pan.querySelector('.capot pre').textContent, /BOX_DAYS/);
+  assert.equal(pan.querySelector('h2').textContent, 'Sous le capot');
+  s.querySelector('[data-action="agent"]').click();
+  await attendre(() => pan.querySelectorAll('.agent li').length > 0);
+  assert.equal(pan.querySelector('h2').textContent, 'Voir l’agent'.replace('’', "'"));
+  pan.querySelector('.fermer').click();
+  assert.ok(!pan.open, 'le panneau se ferme');
 
   // 4. Lecteur de trace
   const div = w.document.createElement('div');

@@ -73,15 +73,17 @@ h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.08; margin: 10px 0 12px; 
 .stack li { font-size: 12px; color: var(--mono-c); border: 1px solid #9fb3ff33; background: #9fb3ff0d; padding: 2px 9px; border-radius: 6px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .actions button, .actions a { font-size: 13px; padding: 6px 13px; }
-.actions [data-action="tour"] { border-color: #3b6cff88; color: #fff; }
+.actions [data-action="tour"] { background: var(--bleu); border-color: var(--bleu); color: #fff; }
+/* Actions secondaires : de simples liens, pour ne garder que 3 vrais boutons */
+.actions [data-action="plein"], .actions [data-action="reset"], .actions a[href^="https://github.com"] {
+  border-color: transparent; background: none; color: var(--dim); padding-inline: 6px; font-weight: 500; }
+.actions [data-action="plein"]::after, .actions a[href^="https://github.com"]::after { content: " ↗"; }
+.actions [data-action="reset"]::before { content: "↺ "; }
+.actions [data-action="plein"]:hover, .actions [data-action="reset"]:hover, .actions a[href^="https://github.com"]:hover { background: none; color: var(--encre); }
 .actions [hidden] { display: none; }
 
 /* Appareils */
 .appareil { perspective: 1800px; min-width: 0; }
-.retourne { position: relative; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3,.7,.2,1); }
-.retourne.flip { transform: rotateY(180deg); }
-.face { backface-visibility: hidden; }
-.dos { position: absolute; inset: 0; transform: rotateY(180deg); overflow: auto; }
 .device { position: relative; margin: 0 auto; box-shadow: 0 40px 120px #000c, 0 0 80px #3b6cff22; }
 .device .ecran { position: relative; overflow: hidden; background: #000; }
 .device iframe { border: 0; position: absolute; top: 0; left: 0; transform-origin: 0 0; background: #fff; }
@@ -97,7 +99,7 @@ h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.08; margin: 10px 0 12px; 
 .attente a { justify-self: center; }
 
 /* Sous le capot */
-.capot { height: 100%; border-radius: 18px; background: #0b0f16; border: 1px solid #3b6cff55; padding: 22px; font-size: 14px; }
+.capot { font-size: 15px; }
 .capot h3 { margin: 0 0 12px; font: 600 13px var(--mono); color: var(--mono-c); text-transform: uppercase; letter-spacing: .05em; }
 .couches { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
 .couches div { border: 1px solid var(--ligne); border-radius: 8px; padding: 6px 10px; background: #ffffff06; }
@@ -106,8 +108,6 @@ h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.08; margin: 10px 0 12px; 
 .capot p { margin: 0; color: var(--dim); }
 
 /* Trace d'agent */
-.agent { grid-column: 1 / -1; border: 1px solid #3b6cff55; border-radius: 14px; background: #0b0f16; padding: 20px 24px; }
-.agent[hidden] { display: none; }
 .agent ol { list-style: none; margin: 0; padding: 0; counter-reset: e; }
 .agent li { position: relative; padding: 0 0 14px 34px; opacity: .25; transition: opacity .4s; }
 .agent li.vu { opacity: 1; }
@@ -146,9 +146,25 @@ h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.08; margin: 10px 0 12px; 
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .retourne, .agent li, .progression i { transition: none; }
+  .agent li, .progression i { transition: none; }
+  .panneau[open], .panneau::backdrop { animation: none; }
 }
 
 .prenom { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--mono-c); margin: -12px 0 26px; }
 .prenom input { font: inherit; color: #fff; background: #ffffff0d; border: 1px solid #ffffff26; border-radius: 8px; padding: 6px 10px; width: 160px; }
 .prenom input:focus { outline: 2px solid #3b6cff; outline-offset: 1px; }
+
+/* Panneau latéral (Sous le capot, Voir l'agent) */
+.panneau { position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; width: min(600px, 100vw); height: 100dvh; max-width: none; max-height: none;
+  border: 0; border-left: 1px solid #3b6cff44; background: #0b0f16; color: var(--encre); box-shadow: -30px 0 80px #000a; }
+.panneau::backdrop { background: #03050acc; backdrop-filter: blur(3px); }
+.panneau[open] { animation: entree .35s cubic-bezier(.2,.8,.2,1); }
+.panneau[open]::backdrop { animation: fondu .35s; }
+@keyframes entree { from { transform: translateX(40px); opacity: 0; } }
+@keyframes fondu { from { opacity: 0; } }
+.panneau-corps { height: 100%; overflow: auto; padding: 26px 32px 40px; }
+.panneau header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 26px; }
+.panneau header small { color: var(--mono-c); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.panneau h2 { margin: 2px 0 0; font-size: 26px; }
+.fermer { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--ligne); background: #ffffff08; color: var(--encre); font-size: 15px; cursor: pointer; }
+.fermer:hover { border-color: var(--bleu-clair); }

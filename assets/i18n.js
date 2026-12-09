@@ -51,9 +51,9 @@
   };
   const JS = {
     fr: { attente: 'Démo en préparation', attente2: 'Le code est déjà public.', ouvrir: 'Ouvrir la démo', panne: 'La démo ne répond pas ici.',
-          tests: 'Tests', archi: 'Architecture', code: 'Code clé', reset_ok: 'Démo réinitialisée' },
+          tests: 'Tests', archi: 'Architecture', code: 'Code clé', reset_ok: 'Démo réinitialisée', fermer: 'Fermer' },
     en: { attente: 'Demo in progress', attente2: 'The code is already public.', ouvrir: 'Open the demo', panne: 'The demo is not responding here.',
-          tests: 'Tests', archi: 'Architecture', code: 'Key code', reset_ok: 'Demo reset' },
+          tests: 'Tests', archi: 'Architecture', code: 'Key code', reset_ok: 'Demo reset', fermer: 'Close' },
   };
   const fr = new Map();
   const noeuds = () => document.querySelectorAll('[data-i18n],[data-i18n-html]');

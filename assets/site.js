@@ -6,6 +6,22 @@
   const TAILLE = { mac: [1280, 800], iphone: [390, 844] };
   const projets = await fetch('data/projets.json').then((r) => r.json()).catch(() => ({}));
   const etats = new Map(); // p -> { s, d, iframe, pret, enAttente, minuteur, finTour }
+  // Panneau latéral « Sous le capot » / « Voir l'agent » : une seule boîte de dialogue native (Échap, focus, fond).
+  const panneau = document.createElement('dialog');
+  panneau.className = 'panneau';
+  panneau.innerHTML = `<div class="panneau-corps"><header><div><small class="mono"></small><h2></h2></div>
+    <button type="button" class="fermer" aria-label="${t('fermer')}">✕</button></header><div class="contenu"></div></div>`;
+  document.body.append(panneau);
+  panneau.addEventListener('click', (ev) => { if (ev.target === panneau || ev.target.closest('.fermer')) panneau.close(); });
+  panneau.addEventListener('close', () => { panneau.pour?.b.focus(); panneau.pour = null; });
+  function remplir(anime) {
+    const { e, a, b } = panneau.pour, c = panneau.querySelector('.contenu');
+    panneau.querySelector('small').textContent = e.d.nom || e.p;
+    panneau.querySelector('h2').textContent = b.textContent;
+    if (a === 'capot') SousCapot.rendre(c, e.d.capot, I18N.lang, t);
+    else { c.innerHTML = '<div class="agent"></div>'; Trace.jouer(c.firstChild, `data/traces/${e.p}.json`, I18N.lang, anime); }
+  }
+
   const echappe = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const bouton = (s, a) => s.querySelector(`[data-action="${a}"]`);
@@ -17,7 +33,7 @@
     const e = { s, d, p, pret: false };
     etats.set(p, e);
     const app = s.querySelector('.appareil');
-    app.innerHTML = `<div class="retourne"><div class="face"><div class="device ${dev}"><div class="ecran"></div></div><div class="repli"></div></div><div class="dos"></div></div>`;
+    app.innerHTML = `<div class="device ${dev}"><div class="ecran"></div></div><div class="repli"></div>`;
     for (const a of ['tour', 'plein', 'reset']) bouton(s, a).hidden = !d.demo;
     bouton(s, 'agent').hidden = !d.trace;
     bouton(s, 'capot').hidden = !d.capot;
@@ -47,9 +63,7 @@
       s.querySelector('.ecran').innerHTML = `<div class="attente">${html}</div>`;
       repli.innerHTML = html;
     }
-    if (s.querySelector('.retourne.flip')) SousCapot.rendre(s.querySelector('.dos'), d.capot, I18N.lang, t);
-    const ag = s.querySelector('.agent');
-    if (ag && !ag.hidden) Trace.jouer(ag, `data/traces/${p}.json`, I18N.lang, false);
+    if (panneau.pour?.e === e) remplir(false); // changement de langue, panneau ouvert
   }
 
   function panne(e) {
@@ -86,18 +100,7 @@
     if (!e) return;
     if (a === 'tour') { e.s.scrollIntoView({ behavior: doux ? 'smooth' : 'auto', block: 'center' }); tour(e); }
     if (a === 'plein') open(`demos/${e.p}/`, '_blank', 'noopener');
-    if (a === 'capot') {
-      const r = e.s.querySelector('.retourne');
-      if (!r.classList.contains('flip')) SousCapot.rendre(e.s.querySelector('.dos'), e.d.capot, I18N.lang, t);
-      r.classList.toggle('flip');
-      b.setAttribute('aria-pressed', r.classList.contains('flip'));
-    }
-    if (a === 'agent') {
-      let ag = e.s.querySelector('.agent');
-      if (!ag) { ag = Object.assign(document.createElement('div'), { className: 'agent', hidden: true }); e.s.append(ag); }
-      ag.hidden = !ag.hidden;
-      if (!ag.hidden) Trace.jouer(ag, `data/traces/${e.p}.json`, I18N.lang, doux);
-    }
+    if (a === 'capot' || a === 'agent') { panneau.pour = { e, a, b }; remplir(doux); if (!panneau.open) panneau.showModal(); }
     if (a === 'reset') {
       reinitialiser(e.p);
       e.iframe?.contentWindow.location.reload();
