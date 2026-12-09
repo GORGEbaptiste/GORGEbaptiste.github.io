@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baptiste Gorgé · Portfolio</title>
+<meta name="description" content="Étudiant en M2 Digital Strategy & Innovation (EM Normandie). Je conçois et mets en ligne des applications avec l'IA. Recherche un stage de fin d'études en développement / IA.">
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #fff; --ink: #0d1117; --muted: #57606a; --line: #d8dee4;
+    --accent: #0a6cff; --accent-soft: #e7f0ff;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d1117; --card: #161b22; --ink: #e6edf3; --muted: #9198a1; --line: #30363d;
+            --accent: #4c9bff; --accent-soft: #10243f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--font); }
+  a { color: var(--accent); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 88px 0 56px; }
+  .tag { font: 13px var(--mono); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.02; letter-spacing: -.03em; margin: 12px 0 20px; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 680px; margin: 0 0 28px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line);
+         color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; background: var(--card); }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn:hover { border-color: var(--accent); }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  section { padding: 40px 0; }
+  h2 { font-size: 28px; letter-spacing: -.02em; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px;
+          display: flex; flex-direction: column; }
+  .card h3 { font-size: 22px; margin: 6px 0 4px; letter-spacing: -.01em; }
+  .card .what { color: var(--muted); margin: 0 0 14px; }
+  .card ul { margin: 0 0 16px; padding-left: 20px; }
+  .card li { margin: 4px 0; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 16px; padding: 0; list-style: none; }
+  .stack li { font: 12px var(--mono); background: var(--accent-soft); color: var(--accent);
+              padding: 3px 9px; border-radius: 6px; margin: 0; }
+  .links { display: flex; gap: 16px; font-weight: 600; font-size: 15px; }
+  .how { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .how div { border-top: 2px solid var(--ink); padding-top: 12px; }
+  .how b { display: block; margin-bottom: 4px; }
+  .how p { margin: 0; color: var(--muted); font-size: 15px; }
+  .cv { display: grid; gap: 8px 24px; grid-template-columns: 170px 1fr; }
+  .cv dt { font: 14px var(--mono); color: var(--muted); padding-top: 2px; }
+  .cv dd { margin: 0 0 12px; }
+  @media (max-width: 600px) { .cv { grid-template-columns: 1fr; } .cv dd { margin-bottom: 18px; } }
+  footer { padding: 48px 0 72px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); margin-top: 40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="tag">Portfolio · recherche de stage de fin d'études</div>
+  <h1>Baptiste Gorgé</h1>
+  <p class="lead">Étudiant en M2 Digital Strategy &amp; Innovation à l'EM Normandie (Paris). Je conçois des applications
+    utiles et je les mets en ligne en pilotant des agents IA, de la spécification aux tests.
+    Je cherche un <strong>stage de fin d'études en développement / IA</strong>.</p>
+  <div class="btns">
+    <a class="btn primary" href="#projets">Voir les projets</a>
+    <a class="btn" href="https://github.com/GORGEbaptiste">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/baptiste-gorg%C3%A9">LinkedIn</a>
+    <a class="btn" href="mailto:baptiste.gorge07@em-normandie.fr">Me contacter</a>
+  </div>
+</header>
+
+<section id="projets">
+  <h2>Projets</h2>
+  <p class="sub">Quatre applications que j'utilise tous les jours, construites de bout en bout.</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="tag">Appli web · coaching sportif · IA</div>
+      <h3>NextLevel</h3>
+      <p class="what">Une appli de coaching trail avec deux coachs IA qui suivent chaque sortie et adaptent le plan d'entraînement.</p>
+      <ul>
+        <li>Coachs IA encadrés par des garde-fous codés : +10 % de volume par semaine au plus, arrêt immédiat en cas de signal médical</li>
+        <li>Les calculs (charge, forme, allures) sont faits par du code testé ; l'IA interprète, elle ne calcule jamais</li>
+        <li>169 tests automatisés sur la logique métier, et une grille d'examens pour vérifier le comportement des coachs après chaque changement de consignes</li>
+        <li>Cartes IGN, relief 3D et boucles en forêt calculées à la distance et au dénivelé de la séance</li>
+      </ul>
+      <ul class="stack"><li>React 19</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li><li>MapLibre</li><li>Three.js</li><li>Vitest</li><li>Cloudflare</li><li>PWA</li></ul>
+      <div class="links"><a href="https://github.com/GORGEbaptiste/nextlevel-trail">Code</a></div>
+    </article>
+
+    <article class="card">
+      <div class="tag">Plateforme d'apprentissage · IA</div>
+      <h3>Major</h3>
+      <p class="what">Ma plateforme de révision du M2 : chaque support de cours devient fiches, quiz et questions d'examen.</p>
+      <ul>
+        <li>Révisions quotidiennes par répétition espacée (boîtes de Leitner), radar de maîtrise par notion</li>
+        <li>Cockpit de notes : moyenne pondérée, alertes sous 10/20, écart à l'objectif</li>
+        <li>Journal hebdo d'actualités relié aux cours, généré par un agent IA et vérifié par un filtre automatique</li>
+        <li>Installable sur iPhone et Mac, synchronisée, utilisable hors connexion</li>
+      </ul>
+      <ul class="stack"><li>JavaScript</li><li>Cloudflare Workers</li><li>D1</li><li>KV</li><li>Service Worker</li><li>Python</li><li>Claude Code</li></ul>
+      <div class="links"><a href="https://github.com/GORGEbaptiste/major">Code</a></div>
+    </article>
+
+    <article class="card">
+      <div class="tag">App macOS · veille IA</div>
+      <h3>Lanyard</h3>
+      <p class="what">Un widget de bureau et une app macOS qui affichent les prochains événements tech &amp; IA gratuits à Paris.</p>
+      <ul>
+        <li>Badge « Liquid Glass » posé sur le bureau, fiches détaillées avec intervenants et ajout au calendrier</li>
+        <li>Synchronisation horaire avec Luma et rappels J-14, J-7, J-2 pour les événements suivis</li>
+        <li>Enregistrement d'une conférence → transcription sur l'appareil → résumé par IA, en une commande</li>
+      </ul>
+      <ul class="stack"><li>Swift</li><li>SwiftUI</li><li>AppKit</li><li>Python</li><li>Speech</li><li>launchd</li></ul>
+      <div class="links"><a href="https://github.com/GORGEbaptiste/lanyard">Code</a></div>
+    </article>
+
+    <article class="card">
+      <div class="tag">Widget macOS · formation</div>
+      <h3>Parcours Certifs IA</h3>
+      <p class="what">Un widget de bureau pour suivre un parcours de certifications IA, niveau par niveau (N1 à N5).</p>
+      <ul>
+        <li>Carte compacte qui se déroule d'un clic, certifications cochées sur place</li>
+        <li>Compilé avec les seuls outils en ligne de commande d'Apple, sans Xcode, en moins de 500 lignes</li>
+        <li>Lancé à l'ouverture de session, présent sur tous les bureaux</li>
+      </ul>
+      <ul class="stack"><li>Swift</li><li>SwiftUI</li><li>AppKit</li><li>macOS 26</li></ul>
+      <div class="links"><a href="https://github.com/GORGEbaptiste/parcours-certifs-ia">Code</a></div>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <h2>Ma façon de travailler</h2>
+  <p class="sub">Je construis avec des agents IA (Claude Code), avec méthode.</p>
+  <div class="how">
+    <div><b>Spécifier d'abord</b><p>Un document de conception validé partie par partie avant d'écrire le code.</p></div>
+    <div><b>Séparer calcul et jugement</b><p>Les chiffres viennent de code testé ; l'IA ne fait que les interpréter.</p></div>
+    <div><b>Tester le comportement</b><p>Tests unitaires, tests de fumée et grilles d'examens pour les agents IA.</p></div>
+    <div><b>Livrer et utiliser</b><p>Chaque projet tourne en production et me sert chaque jour.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Parcours</h2>
+  <dl class="cv">
+    <dt>2022 – 2027</dt>
+    <dd><strong>EM Normandie</strong>, Programme Grande École (Bac +5)<br>
+      M2 Digital Strategy &amp; Innovation, management de l'IA · année à Oxford</dd>
+    <dt>2025</dt>
+    <dd><strong>Assistant de direction, finance opérationnelle</strong>, S.A.S. JBG Marguerite<br>
+      Indicateurs financiers, tableaux de bord de performance, suivi de trésorerie</dd>
+    <dt>2024</dt>
+    <dd><strong>Organisateur d'événements</strong>, RedEvening &amp; Adrénaline (Hublack Group)<br>
+      Événements automobiles, billetterie en ligne, site web</dd>
+    <dt>2023</dt>
+    <dd><strong>Ventes B2B</strong>, Shadow (cloud computing)<br>
+      Veille concurrentielle SaaS, refonte des offres Pro et Entreprise</dd>
+    <dt>Langues</dt>
+    <dd>Français (natif) · Anglais bilingue (TOEIC 820)</dd>
+  </dl>
+</section>
+
+<footer>
+  Baptiste Gorgé · Paris ·
+  <a href="https://www.linkedin.com/in/baptiste-gorg%C3%A9">LinkedIn</a> ·
+  <a href="https://github.com/GORGEbaptiste">GitHub</a> ·
+  <a href="mailto:baptiste.gorge07@em-normandie.fr">baptiste.gorge07@em-normandie.fr</a>
+</footer>
+
+</div>
+</body>
+</html>
