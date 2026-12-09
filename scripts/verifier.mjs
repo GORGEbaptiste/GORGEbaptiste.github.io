@@ -47,7 +47,7 @@ for (const f of existe('data/traces') ? readdirSync(join(RACINE, 'data/traces'))
 // 3. Liens internes et iframes.
 for (const page of pages) {
   for (const [, url] of readFileSync(page, 'utf8').matchAll(/(?:href|src)="([^"#?]*)[^"]*"/g)) {
-    if (!url || /^(https?:|mailto:|data:|\/\/|javascript:)/.test(url)) continue;
+    if (!url || /^(https?:|mailto:|data:|\/\/|javascript:)/.test(url) || /['+$]/.test(url)) continue; // ignore les liens assemblés en JS
     const cible = url.startsWith('/') ? join(RACINE, url) : join(dirname(page), url);
     const ok = existsSync(cible) && (statSync(cible).isFile() || existsSync(join(cible, 'index.html')));
     if (!ok) erreurs.push(`${relative(RACINE, page)} : lien cassé « ${url} »`);
@@ -76,7 +76,7 @@ const INTERDITS = [
   [/\b[a-z]{20}\.supabase\.co\b/, 'adresse de projet Supabase réelle'],
   [/eyJhbGciOi[\w-]{10,}/, 'jeton (JWT)'],
   [/\/Users\/bastaus/, 'chemin de mon Mac'],
-  [/\b(?:Moodle|MyEMN|e-?campus EMN)\b/i, "outil interne de l'école"],
+  [/\b(?:Moodle|MyEMN|e-?campus EMN|UpWard)\b|Dissertation Handbook/i, "outil ou document interne de l'école"],
 ];
 for (const f of tous) {
   const rel = relative(RACINE, f);
@@ -84,6 +84,7 @@ for (const f of tous) {
   if (!/\.(html|js|mjs|cjs|json|css|md|txt|svg|webmanifest)$/.test(f) || rel === 'scripts/verifier.mjs') continue;
   const txt = readFileSync(f, 'utf8');
   for (const [re, nom] of INTERDITS) if (re.test(txt)) erreurs.push(`${rel} : ${nom} trouvé`);
+  if (rel.startsWith('demos/') && /EM Normandie|Baptiste/i.test(txt)) erreurs.push(`${rel} : une démo ne doit nommer ni l'école ni moi`);
 }
 
 if (erreurs.length) { console.error(`ÉCHEC — ${erreurs.length} problème(s) :\n- ` + erreurs.join('\n- ')); process.exit(1); }

@@ -1,0 +1,9 @@
+[
+ {"aller": "#/today", "cible": "[data-tour=\"today\"]", "texte": {"fr": "Le tableau de bord du jour : révisions dues, objectif et compte à rebours des examens.", "en": "Today’s dashboard: reviews due, goal and exam countdown."}},
+ {"aller": "#/revise", "cible": "[data-tour=\"revise\"]", "texte": {"fr": "Répétition espacée : une bonne réponse repousse la question (1, 3, 7, 14, 30 jours), une erreur la ramène à demain.", "en": "Spaced repetition: a right answer pushes the question back (1, 3, 7, 14, 30 days), a wrong one brings it back tomorrow."}},
+ {"aller": "#/news", "cible": "[data-tour=\"news\"]", "texte": {"fr": "Le journal hebdo écrit par un agent IA : chaque article est relié à un cours et vérifié avant publication.", "en": "The weekly digest written by an AI agent: every article is linked to a course and checked before publication."}},
+ {"aller": "#/exam", "cible": "[data-tour=\"exam\"]", "texte": {"fr": "Examens blancs construits à partir des questions d’examen de chaque cours.", "en": "Mock exams built from each course’s exam questions."}},
+ {"aller": "#/progress", "cible": "[data-tour=\"progress\"]", "texte": {"fr": "Radar de maîtrise par notion, calculé à partir de vos réponses.", "en": "Mastery radar per topic, computed from your answers."}},
+ {"aller": "#/grades", "cible": "[data-tour=\"grades\"]", "texte": {"fr": "Cockpit de notes : saisissez des notes fictives, la moyenne pondérée et l’écart à l’objectif se recalculent.", "en": "Grades cockpit: enter made-up grades, the weighted average and gap to target update."}},
+ {"cible": "[data-tour=\"recherche\"]", "texte": {"fr": "Recherche dans tout : documents, cartes, questions, actualités (⌘K). À vous de jouer !", "en": "Search everything: documents, cards, questions, news (⌘K). Your turn!"}}
+]

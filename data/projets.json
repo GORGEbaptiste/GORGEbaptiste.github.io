@@ -35,8 +35,8 @@
  },
  "major": {
   "nom": "Major",
-  "demo": false,
-  "trace": false,
+  "demo": true,
+  "trace": true,
   "resume": {
    "fr": "Plateforme de révision en une seule page HTML : fiches, quiz à répétition espacée, examens blancs et un journal hebdo d'actualités écrit par un agent IA.",
    "en": "Revision platform in a single HTML page: flashcards, spaced-repetition quizzes, mock exams and a weekly news digest written by an AI agent."

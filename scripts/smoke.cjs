@@ -27,9 +27,11 @@ function ouvrir(chemin) {
         const t = fs.readFileSync(fichier(new URL(u, w.location.href).href), 'utf8');
         return { ok: true, json: async () => JSON.parse(t), text: async () => t };
       };
+      w.__stockageReel = w.localStorage;
       w.ResizeObserver = class { observe() {} };
       w.matchMedia = () => ({ matches: false });
       w.HTMLElement.prototype.scrollIntoView = () => {};
+      w.scrollTo = () => {};
       Object.defineProperty(w.navigator, 'language', { value: 'fr-FR' });
     },
   });
@@ -60,10 +62,13 @@ const attendre = async (cond, ms = 3000) => {
   assert.equal(w.localStorage.getItem('demo:nextlevel:a'), '1');
   assert.equal(w.localStorage.getItem('site:lang'), 'fr');
 
-  // 3. Projet sans démo : écran d'attente, boutons de démo cachés, « Sous le capot » rempli
+  // 3. Projet sans démo : écran d'attente ; projet avec démo : iframe, agent, « Sous le capot » rempli
+  const l = q('#lanyard');
+  assert.ok(l.querySelector('.attente'), 'écran « Démo en préparation » attendu');
+  assert.ok(l.querySelector('[data-action="tour"]').hidden);
   const s = q('#major');
-  assert.ok(s.querySelector('.attente'), 'écran « Démo en préparation » attendu');
-  assert.ok(s.querySelector('[data-action="tour"]').hidden);
+  assert.ok(s.querySelector('iframe[src="demos/major/"]'), 'Major tourne dans son cadre');
+  assert.ok(!s.querySelector('[data-action="agent"]').hidden, 'bouton « Voir l’agent » visible pour Major');
   s.querySelector('[data-action="capot"]').click();
   assert.ok(s.querySelector('.retourne.flip'));
   assert.match(s.querySelector('.capot pre').textContent, /BOX_DAYS/);
@@ -94,7 +99,19 @@ const attendre = async (cond, ms = 3000) => {
   assert.ok(!d.document.querySelector('.tour-bulle'), 'la visite se termine après 3 étapes');
   assert.ok(recus.includes('tour-end'), 'tour-end envoyé au parent');
 
+  // 7. Démo Major : l'appli s'affiche, tout son stockage est sous « demo:major: », la visite change d'écran
+  const { window: m } = ouvrir('demos/major/');
+  await attendre(() => m.DemoTour && m.document.querySelector('#v-today').children.length > 0, 8000);
+  const reelles = Object.keys(m.__stockageReel);
+  assert.ok(reelles.length > 0, 'Major doit écrire quelque chose');
+  assert.deepEqual(reelles.filter((k) => !k.startsWith('demo:major:')), [], 'clés hors du préfixe');
+  assert.ok(!/Baptiste/.test(m.document.querySelector('#v-today').textContent), 'la démo salue le visiteur, pas moi');
+  await m.DemoTour.demarrer({ lang: 'fr' });
+  m.document.querySelector('.tour-bulle').click();
+  await attendre(() => m.location.hash.startsWith('#/revise') && /espacée/.test(m.document.querySelector('.tour-bulle')?.textContent || ''));
+  m.DemoTour.arreter();
+
   assert.deepEqual(erreurs, [], 'aucune erreur JavaScript');
-  console.log('OK — page, langue, réinitialisation, sous le capot, trace, étude de cas, démo d’exemple');
+  console.log('OK — page, langue, réinitialisation, sous le capot, trace, étude de cas, démo d’exemple, démo Major');
   process.exit(0);
 })().catch((e) => { console.error('ÉCHEC —', e.message, erreurs); process.exit(1); });

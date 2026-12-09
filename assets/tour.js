@@ -1,8 +1,8 @@
-// Visite guidée, chargée par chaque démo. Lit ./tour.json : [{cible:'[data-tour="x"]', texte:{fr,en}}].
+// Visite guidée, chargée par chaque démo. Lit ./tour.json : [{cible:'[data-tour="x"]', texte:{fr,en}, aller?:'#/ecran'}].
 // Messages : reçoit {type:'tour', action:'start'|'stop', lang, court} ; envoie {type:'ready'} et {type:'tour-end'}.
 (function () {
   const PAS = 4000, COURT = 3;
-  let etapes = null, i = 0, minuteur = null, lang = 'fr', max = 0, anneau = null, bulle = null;
+  let etapes = null, i = 0, alle = -1, minuteur = null, lang = 'fr', max = 0, anneau = null, bulle = null;
   const dire = (msg) => window.parent !== window && window.parent.postMessage(msg, location.origin);
 
   const style = document.createElement('style');
@@ -20,7 +20,7 @@
     arreter();
     lang = o.lang === 'en' ? 'en' : 'fr';
     max = o.court ? Math.min(COURT, etapes.length) : etapes.length;
-    i = 0;
+    i = 0; alle = -1;
     anneau = Object.assign(document.createElement('div'), { className: 'tour-anneau' });
     bulle = Object.assign(document.createElement('div'), { className: 'tour-bulle', role: 'status' });
     bulle.addEventListener('click', suivant);
@@ -29,7 +29,9 @@
   }
 
   function montrer() {
-    const e = etapes[i], n = document.querySelector(e.cible);
+    const e = etapes[i];
+    if (e.aller && alle !== i) { alle = i; location.hash = e.aller; clearTimeout(minuteur); minuteur = setTimeout(montrer, 350); return; }
+    const n = document.querySelector(e.cible);
     if (!n) return suivant();
     n.scrollIntoView({ block: 'center' });
     const r = n.getBoundingClientRect(), m = 6;
