@@ -29,7 +29,8 @@
   for (const s of document.querySelectorAll('.projet')) monter(s);
 
   function monter(s) {
-    const p = s.dataset.p, dev = s.dataset.device, d = projets[p] || {};
+    // Sur téléphone, les démos « Mac » passent dans un cadre d'iPhone : ces applis savent s'afficher en largeur mobile.
+    const p = s.dataset.p, dev = matchMedia('(max-width: 900px)').matches ? 'iphone' : s.dataset.device, d = projets[p] || {};
     const e = { s, d, p, pret: false };
     etats.set(p, e);
     const app = s.querySelector('.appareil');
@@ -104,7 +105,7 @@
     if (a === 'reset') {
       reinitialiser(e.p);
       e.iframe?.contentWindow.location.reload();
-      const avant = b.innerHTML; b.textContent = '✓ ' + t('reset_ok');
+      const avant = b.innerHTML; b.textContent = t('reset_ok');
       setTimeout(() => (b.innerHTML = avant), 1600);
     }
   });
