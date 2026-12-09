@@ -1,8 +1,8 @@
 {
  "nextlevel": {
   "nom": "NextLevel",
-  "demo": false,
-  "trace": false,
+  "demo": true,
+  "trace": true,
   "resume": {
    "fr": "Appli de coaching trail : deux coachs IA proposent, du code testé vérifie et tranche. Les calculs (charge, forme, allures) ne passent jamais par l'IA.",
    "en": "Trail-running coaching app: two AI coaches propose, tested code checks and decides. Calculations (load, fitness, paces) never go through the AI."
@@ -30,6 +30,24 @@
    "tests": {
     "fr": "169 tests Vitest sur 33 fichiers, plus une grille d'examens qui rejoue les coachs après chaque changement de consignes.",
     "en": "169 Vitest tests across 33 files, plus an exam grid that replays the coaches after every prompt change."
+   }
+  },
+  "etude": {
+   "fr": {
+    "probleme": "Préparer un trail seul, c'est deviner : trop de volume et on se blesse, pas assez et on n'est pas prêt. Je voulais un coach qui lise chacune de mes sorties et ajuste le plan, sans payer un abonnement ni confier mes données à une plateforme.",
+    "contraintes": "Un seul utilisateur, budget nul (offres gratuites de Supabase et Cloudflare), installable sur iPhone, et surtout : une IA ne doit jamais pouvoir proposer un plan dangereux, même si elle se trompe.",
+    "choix": "Séparer le calcul du jugement. La charge, la forme, les allures en pente et la note de séance sont calculées par du TypeScript testé (169 tests). Les deux coachs IA, Théo et Valentin, ne font qu'interpréter ces chiffres. Chaque plan qu'ils écrivent passe par un garde-fou codé (+10 % de volume par semaine au plus, jamais deux séances dures d'affilée) qui refuse et explique pourquoi.",
+    "echecs": "Une règle écrite dans un prompt reste une consigne, pas une garantie : un agent peut la suivre cent fois et l'oublier la cent-unième, et pour la santé ce n'est pas acceptable. Ces règles sont donc devenues du code. Autre leçon : sans examens, chaque retouche des consignes risquait de casser autre chose ; une grille de cas est maintenant repassée après chaque changement.",
+    "resultats": "L'appli tourne en production pour un coureur : import GPX, FIT et Strava, cartes IGN en 3D, messagerie avec les coachs, plan sur 14 jours réécrit après chaque sortie. Cette démo fait tourner le vrai code du garde-fou dans votre navigateur.",
+    "referais": "Je commencerais par la grille d'examens des agents avant d'écrire la première consigne, et je garderais les données dans un format facile à rejouer pour tester les coachs sur des semaines passées."
+   },
+   "en": {
+    "probleme": "Training for a trail race alone is guesswork: too much volume and you get injured, too little and you are not ready. I wanted a coach that reads every run and adjusts the plan, without a subscription and without handing my data to a platform.",
+    "contraintes": "One user, zero budget (Supabase and Cloudflare free tiers), installable on iPhone, and above all: an AI must never be able to propose a dangerous plan, even when it is wrong.",
+    "choix": "Keep computation apart from judgement. Load, fitness, pace on slopes and session score are computed by tested TypeScript (169 tests). The two AI coaches, Théo and Valentin, only interpret those numbers. Every plan they write goes through a coded guard (at most +10% weekly volume, never two hard sessions in a row) that rejects it and says why.",
+    "echecs": "A rule written in a prompt is an instruction, not a guarantee: an agent can follow it a hundred times and miss it the next, which is not acceptable for health. Those rules became code. Another lesson: without exams, each tweak to the instructions could break something else; a set of test cases now runs after every change.",
+    "resultats": "The app runs in production for one runner: GPX, FIT and Strava import, 3D IGN maps, chat with the coaches, a 14-day plan rewritten after every run. This demo runs the real guard code in your browser.",
+    "referais": "I would write the agent exam cases before the first instruction, and keep data in a replayable format to test the coaches on past weeks."
    }
   }
  },
@@ -65,11 +83,29 @@
     "fr": "Test de fumée jsdom : les 11 écrans s'affichent sans erreur. Tests Python pour l'agent du journal.",
     "en": "jsdom smoke test: all 11 screens render without errors. Python tests for the digest agent."
    }
+  },
+  "etude": {
+   "fr": {
+    "probleme": "Un master, c'est des dizaines de supports par matière et des examens rapprochés. Relire ne suffit pas : il faut se tester, au bon moment, sur ce qu'on maîtrise le moins.",
+    "contraintes": "Accessible sur iPhone et Mac, utilisable hors connexion, gratuit à héberger, et les supports de cours ne doivent jamais devenir publics.",
+    "choix": "Une seule page HTML sans framework, un Cloudflare Worker pour la connexion et la synchro (D1), un Service Worker pour le hors-ligne. Les révisions suivent les boîtes de Leitner (1, 3, 7, 14, 30 jours). Pour le journal hebdo, l'agent IA n'a qu'un outil, la recherche web, et un filtre codé vérifie chaque article avant publication.",
+    "echecs": "Un agent qui cherche des actualités peut renvoyer une page d'accueil, un lien déjà publié ou un article hors sujet. Plutôt que de durcir le prompt sans fin, le filtre en Python rejette tout ce qui ne passe pas : matière connue, vraie URL d'article jamais vue, au plus 2 par matière. Si les tests échouent après l'ajout, l'ancienne version est restaurée.",
+    "resultats": "La plateforme sert tous les jours : séance de QCM du jour, radar de maîtrise, moyenne pondérée par les ECTS, fiches et journal hebdo. La démo utilise un jeu de données fictif ; les vrais cours restent privés.",
+    "referais": "J'aurais séparé plus tôt le code de l'application et les données, pour publier une démo sans retouches à la main."
+   },
+   "en": {
+    "probleme": "A master's degree means dozens of documents per course and back-to-back exams. Re-reading is not enough: you need to test yourself, at the right time, on what you know least.",
+    "contraintes": "Usable on iPhone and Mac, offline-ready, free to host, and course material must never become public.",
+    "choix": "A single HTML page with no framework, a Cloudflare Worker for login and sync (D1), a Service Worker for offline use. Reviews follow Leitner boxes (1, 3, 7, 14, 30 days). For the weekly newspaper, the AI agent has one tool only, web search, and coded checks review every article before publishing.",
+    "echecs": "An agent searching for news can return a home page, an already-published link or an off-topic article. Instead of hardening the prompt forever, a Python filter rejects anything that fails: known course, real article URL never seen before, at most 2 per course. If tests fail after the update, the previous version is restored.",
+    "resultats": "The platform is used every day: daily quiz session, mastery radar, ECTS-weighted average, study sheets and weekly newspaper. The demo uses fictional data; the real courses stay private.",
+    "referais": "I would have separated app code and data earlier, so a demo could be published without manual edits."
+   }
   }
  },
  "lanyard": {
   "nom": "Lanyard",
-  "demo": false,
+  "demo": true,
   "trace": false,
   "resume": {
    "fr": "Widget et app macOS natifs qui listent les événements tech & IA gratuits à Paris, avec rappels et résumé IA des conférences enregistrées.",
@@ -99,11 +135,29 @@
     "fr": "Auto-tests intégrés au binaire (--selftest) et tests des scripts Python, lancés à chaque compilation.",
     "en": "Self-tests built into the binary (--selftest) and Python script tests, run on every build."
    }
+  },
+  "etude": {
+   "fr": {
+    "probleme": "Les meilleurs événements tech et IA gratuits à Paris sont éparpillés entre Luma, Meetup et les sites des organisateurs. On les découvre souvent trop tard pour s'inscrire.",
+    "contraintes": "Aucun abonnement, rien à installer à part l'app, fonctionne hors connexion, et uniquement des événements gratuits d'organisateurs reconnus.",
+    "choix": "Un widget natif en Swift posé sur le bureau, compilé avec swiftc sans projet Xcode. L'agenda est en HTML, embarqué dans l'app. Un script Python en bibliothèque standard, lancé toutes les heures par launchd, lit le calendrier Luma et envoie des rappels J-14, J-7 et J-2.",
+    "echecs": "Les dates des événements changent souvent. Chaque fiche garde donc sa source et sa date de vérification, et des autotests vérifient les données à chaque compilation plutôt que de faire confiance au catalogue.",
+    "resultats": "Le widget affiche le prochain événement et son compte à rebours, l'agenda gère favoris et inscriptions, et une commande transforme l'enregistrement d'une conférence en fiche résumée (transcription sur l'appareil, puis résumé par Claude Code).",
+    "referais": "Je décrirais le format des données (sources, dates de vérification) avant d'écrire la première fiche, pour que les contrôles automatiques existent dès le début."
+   },
+   "en": {
+    "probleme": "The best free tech and AI events in Paris are scattered across Luma, Meetup and organisers' sites. You often find them too late to register.",
+    "contraintes": "No subscription, nothing to install besides the app, works offline, and only free events from recognised organisers.",
+    "choix": "A native Swift widget on the desktop, compiled with swiftc and no Xcode project. The agenda is HTML embedded in the app. A standard-library Python script, run hourly by launchd, reads the Luma calendar and sends reminders 14, 7 and 2 days ahead.",
+    "echecs": "Event dates change often. Each entry therefore keeps its source and the date it was checked, and self-tests check the data on every build instead of trusting the catalogue.",
+    "resultats": "The widget shows the next event and its countdown, the agenda handles favourites and registrations, and one command turns a talk recording into a summary sheet (on-device transcription, then a summary by Claude Code).",
+    "referais": "I would define the data format (sources, check dates) before writing the first entry, so automatic checks exist from the start."
+   }
   }
  },
  "certifs": {
   "nom": "Parcours Certifs IA",
-  "demo": false,
+  "demo": true,
   "trace": false,
   "resume": {
    "fr": "Widget de bureau qui suit un parcours de 23 certifications IA sur 5 niveaux, compilé sans Xcode en moins de 500 lignes de Swift.",
@@ -132,6 +186,24 @@
    "tests": {
     "fr": "Compilation vérifiée par build.sh ; l'appli est utilisée chaque jour.",
     "en": "Build checked by build.sh; the app is used daily."
+   }
+  },
+  "etude": {
+   "fr": {
+    "probleme": "Il existe des dizaines de certifications IA gratuites, de valeur très inégale. Je voulais un parcours ordonné et un rappel visible chaque jour de la prochaine étape.",
+    "contraintes": "Rester sous les yeux sans être une app de plus à ouvrir, tenir en peu de code, et garder la progression en local.",
+    "choix": "Un panneau SwiftUI au niveau du bureau, présent sur tous les Spaces, environ 400 lignes et compilé sans Xcode. Le catalogue est trié par niveau puis par valeur auprès des recruteurs ; la progression tient dans un fichier JSON de quelques lignes.",
+    "echecs": "Dans un widget macOS isolé, le dossier personnel n'est pas celui qu'on croit : le fichier de progression était écrit dans le conteneur du widget. Le chemin est maintenant lu depuis le compte utilisateur.",
+    "resultats": "23 certifications sur 5 niveaux, cochables en un clic, et la prochaine étape toujours visible. La démo web reprend le même catalogue et la même logique.",
+    "referais": "Je séparerais le catalogue dans un fichier JSON, pour le mettre à jour sans recompiler."
+   },
+   "en": {
+    "probleme": "There are dozens of free AI certifications, of very uneven value. I wanted an ordered path and a daily visible reminder of the next step.",
+    "contraintes": "Stay in sight without being yet another app to open, keep the code small, and keep progress local.",
+    "choix": "A SwiftUI panel at desktop level, on every Space, about 400 lines and built without Xcode. The catalogue is sorted by level, then by value to recruiters; progress fits in a few-line JSON file.",
+    "echecs": "In a sandboxed macOS widget, the home folder is not the one you expect: the progress file was written inside the widget's container. The path is now read from the user account.",
+    "resultats": "23 certifications over 5 levels, ticked in one click, with the next step always visible. The web demo reuses the same catalogue and logic.",
+    "referais": "I would move the catalogue to a JSON file, to update it without recompiling."
    }
   }
  }

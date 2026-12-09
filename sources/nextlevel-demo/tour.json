@@ -1,0 +1,8 @@
+[
+ {"aller": "#/", "cible": "[data-tour=\"seance\"]", "texte": {"fr": "La séance du jour, prévue par Théo, le coach IA. Vous êtes Camille, une coureuse fictive : tout ce que vous faites reste dans votre navigateur.", "en": "Today’s session, planned by Théo, the AI coach. You are Camille, a fictional runner: everything you do stays in your browser."}},
+ {"aller": "#/", "cible": "[data-tour=\"forme\"]", "texte": {"fr": "La forme du jour est calculée par du code testé (charge aiguë et chronique), jamais par l’IA.", "en": "Today’s readiness is computed by tested code (acute and chronic load), never by the AI."}},
+ {"aller": "#/plan", "cible": "[data-tour=\"page\"]", "texte": {"fr": "Le plan sur 14 jours. Une proposition de Théo attend : acceptez-la, le garde-fou la revérifie en direct.", "en": "The 14-day plan. A proposal from Théo is waiting: accept it and the guardrail re-checks it live."}},
+ {"aller": "#/messages", "cible": "[data-tour=\"page\"]", "texte": {"fr": "Théo et Valentin, le kiné. Écrivez-leur : ce sont des réponses enregistrées, aucune IA n’est appelée.", "en": "Théo and Valentin, the physio. Write to them: replies are pre-recorded, no AI is called."}},
+ {"aller": "#/progres", "cible": "[data-tour=\"page\"]", "texte": {"fr": "Progrès : charge, forme, records et le bilan de la semaine.", "en": "Progress: load, fitness, records and the weekly review."}},
+ {"aller": "#/", "cible": "[data-tour=\"onglets\"]", "texte": {"fr": "À vous : donnez votre ressenti sur la dernière sortie, Théo l’analyse dans la foulée.", "en": "Your turn: rate yesterday’s run and Théo reviews it right away."}}
+]

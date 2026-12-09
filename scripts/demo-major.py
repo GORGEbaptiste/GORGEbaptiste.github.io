@@ -2,7 +2,7 @@
 """Fabrique demos/major/ à partir du dépôt public major (données fictives uniquement).
 
 Usage : python3 scripts/demo-major.py [chemin du dépôt major, par défaut ../major]
-Le code de l'appli n'est pas modifié : on ajoute seulement demo-store.js (stockage sous « demo:major: »),
+Le code de l'appli n'est pas modifié : on ajoute seulement /assets/demo-store.js (stockage sous « demo:major: »),
 des repères data-tour pour la visite guidée et /assets/tour.js. Toute injection qui ne trouve pas sa cible arrête le script.
 """
 import os, shutil, sys
@@ -14,9 +14,9 @@ CIBLE = os.path.join(RACINE, 'demos', 'major')
 html = open(os.path.join(SOURCE, 'index-v2.html'), encoding='utf-8').read()
 
 REMPLACEMENTS = [
-    ('<script src="study-data.js"></script>', '<script src="demo-store.js"></script>\n<script src="study-data.js"></script>'),
+    ('<script src="study-data.js"></script>', '<script src="/assets/demo-store.js" data-prefixe="major"></script>\n<script src="study-data.js"></script>'),
     ('Digital Strategy · EM Normandie', 'Digital Strategy · démo'),
-    ('<em>Baptiste</em>', '<em>guest</em>'),  # compte de démo : on salue le visiteur
+    ('<em>Baptiste</em>', "<em>' + (window.demoPrenom || 'guest') + '</em>"),  # compte de démo : on salue le visiteur
     ('<aside class="sidebar">', '<aside class="sidebar" data-tour="menu">'),
     ('id="searchBtn"', 'id="searchBtn" data-tour="recherche"'),
     ('</body>', '<script src="/assets/tour.js"></script>\n</body>'),

@@ -1,0 +1,5 @@
+[
+ {"cible": "[data-tour=\"entete\"]", "texte": {"fr": "Un widget posé sur le bureau du Mac : l’anneau compte les certifications obtenues, la ligne dit la prochaine à faire.", "en": "A widget sitting on the Mac desktop: the ring counts certifications earned, the line names the next one to take."}},
+ {"cible": "[data-tour=\"niveaux\"]", "texte": {"fr": "23 certifications gratuites en IA, data et cloud, rangées en 5 niveaux de difficulté.", "en": "23 free certifications in AI, data and cloud, sorted into 5 difficulty levels."}},
+ {"cible": "[data-tour=\"liste\"]", "texte": {"fr": "Cochez une certification : la progression se met à jour et reste dans votre navigateur. Les étoiles indiquent la valeur auprès des recruteurs.", "en": "Tick a certification: progress updates and stays in your browser. Stars show how much recruiters value it."}}
+]

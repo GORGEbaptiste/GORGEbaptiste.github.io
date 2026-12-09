@@ -6,6 +6,7 @@
     'hero.lead': 'MSc student in Digital Strategy &amp; Innovation. I design useful applications and ship them by steering AI agents, from specification to tests. I am looking for a <strong>final-year internship in software development / AI</strong>.',
     'hero.essai': '› Every project below runs live. Click, test, break things: it is a demo account, and your changes stay in your browser.',
     'hero.60': 'Recruiter view · 60 s', 'hero.voir': 'See the projects',
+    'hero.prenom': 'Your first name, so the demos talk to you (optional, it stays in your browser):',
     'act.tour': '▶ Guided tour', 'act.capot': 'Under the hood', 'act.agent': 'See the agent', 'act.plein': 'Full screen',
     'act.reset': 'Reset', 'act.etude': 'Case study', 'act.code': 'Code',
     'nl.tag': '01 · Web app · sports coaching · AI',

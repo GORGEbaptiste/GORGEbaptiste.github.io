@@ -13,13 +13,13 @@ const fichier = (url) => {
 };
 const erreurs = [];
 const vc = new VirtualConsole();
-vc.on('jsdomError', (e) => erreurs.push(e.message));
+vc.on('jsdomError', (e) => { if (!/navigation to another Document/.test(e.message)) erreurs.push(e.message); }); // jsdom ne sait pas recharger une iframe
 vc.on('error', (e) => erreurs.push(String(e)));
 
-function ouvrir(chemin) {
+function ouvrir(chemin, { prenom } = {}) {
   // Les <script src> sont insérés tels quels dans la page (jsdom ne charge pas les fichiers ici).
-  const html = fs.readFileSync(fichier(BASE + chemin), 'utf8').replace(/<script src="([^"]+)"><\/script>/g,
-    (_, src) => `<script>${fs.readFileSync(fichier(new URL(src, BASE + chemin).href), 'utf8')}</script>`);
+  const html = fs.readFileSync(fichier(BASE + chemin), 'utf8').replace(/<script src="([^"]+)"([^>]*)><\/script>/g,
+    (_, src, attrs) => `<script${attrs}>${fs.readFileSync(fichier(new URL(src, BASE + chemin).href), 'utf8')}</script>`);
   return new JSDOM(html, {
     url: BASE + chemin, runScripts: 'dangerously', virtualConsole: vc, pretendToBeVisual: true,
     beforeParse(w) {
@@ -27,7 +27,10 @@ function ouvrir(chemin) {
         const t = fs.readFileSync(fichier(new URL(u, w.location.href).href), 'utf8');
         return { ok: true, json: async () => JSON.parse(t), text: async () => t };
       };
-      w.__stockageReel = w.localStorage;
+      // Les vraies clés, lues avec les méthodes d'origine (les démos préfixent celles de Storage.prototype).
+      const cle = w.Storage.prototype.key, long = Object.getOwnPropertyDescriptor(w.Storage.prototype, 'length').get, ls = w.localStorage;
+      if (prenom) ls.setItem('site:prenom', prenom);
+      w.__clesReelles = () => Array.from({ length: long.call(ls) }, (_, i) => cle.call(ls, i));
       w.ResizeObserver = class { observe() {} };
       w.matchMedia = () => ({ matches: false });
       w.HTMLElement.prototype.scrollIntoView = () => {};
@@ -53,6 +56,10 @@ const attendre = async (cond, ms = 3000) => {
   q('.langue').click();
   assert.equal(q('[data-i18n="nav.projets"]').textContent, 'Projets', 'le français doit revenir à l’identique');
 
+  // 1 bis. Le prénom saisi est gardé hors des préfixes des démos
+  q('#prenom').value = 'Léa'; q('#prenom').dispatchEvent(new w.Event('change'));
+  assert.equal(w.localStorage.getItem('site:prenom'), 'Léa');
+
   // 2. Réinitialiser n'efface que le préfixe du projet
   w.localStorage.setItem('demo:major:a', '1');
   w.localStorage.setItem('demo:nextlevel:a', '1');
@@ -62,10 +69,9 @@ const attendre = async (cond, ms = 3000) => {
   assert.equal(w.localStorage.getItem('demo:nextlevel:a'), '1');
   assert.equal(w.localStorage.getItem('site:lang'), 'fr');
 
-  // 3. Projet sans démo : écran d'attente ; projet avec démo : iframe, agent, « Sous le capot » rempli
-  const l = q('#lanyard');
-  assert.ok(l.querySelector('.attente'), 'écran « Démo en préparation » attendu');
-  assert.ok(l.querySelector('[data-action="tour"]').hidden);
+  // 3. Chaque projet a sa démo ; Major : iframe, agent, « Sous le capot » rempli
+  for (const p of ['nextlevel', 'major', 'lanyard', 'certifs']) assert.ok(q('#' + p + ' iframe[src="demos/' + p + '/"]'), 'démo ' + p);
+  assert.ok(q('#certifs [data-action="agent"]').hidden, 'pas de trace d’agent pour Certifs');
   const s = q('#major');
   assert.ok(s.querySelector('iframe[src="demos/major/"]'), 'Major tourne dans son cadre');
   assert.ok(!s.querySelector('[data-action="agent"]').hidden, 'bouton « Voir l’agent » visible pour Major');
@@ -81,7 +87,8 @@ const attendre = async (cond, ms = 3000) => {
   // 5. Étude de cas
   const { window: e } = ouvrir('etude.html?p=nextlevel');
   await attendre(() => e.document.getElementById('nom').textContent === 'NextLevel');
-  assert.ok(!e.document.getElementById('bientot').hidden, 'résumé affiché tant que l’étude n’est pas écrite');
+  assert.ok(e.document.getElementById('bientot').hidden, 'étude écrite : pas de message « en cours »');
+  assert.match(e.document.body.textContent, /garde-fou codé/, 'section « choix » remplie');
 
   // 6. Démo d'exemple : compteur sous son préfixe, message « ready », visite guidée
   const { window: d } = ouvrir('demos/exemple/');
@@ -100,18 +107,38 @@ const attendre = async (cond, ms = 3000) => {
   assert.ok(recus.includes('tour-end'), 'tour-end envoyé au parent');
 
   // 7. Démo Major : l'appli s'affiche, tout son stockage est sous « demo:major: », la visite change d'écran
-  const { window: m } = ouvrir('demos/major/');
+  const { window: m } = ouvrir('demos/major/', { prenom: '<b>Léa</b>' });
   await attendre(() => m.DemoTour && m.document.querySelector('#v-today').children.length > 0, 8000);
-  const reelles = Object.keys(m.__stockageReel);
+  const reelles = m.__clesReelles();
   assert.ok(reelles.length > 0, 'Major doit écrire quelque chose');
-  assert.deepEqual(reelles.filter((k) => !k.startsWith('demo:major:')), [], 'clés hors du préfixe');
+  assert.deepEqual(reelles.filter((k) => !k.startsWith('demo:major:') && k !== 'site:prenom'), [], 'clés hors du préfixe (Major)');
   assert.ok(!/Baptiste/.test(m.document.querySelector('#v-today').textContent), 'la démo salue le visiteur, pas moi');
+  assert.equal(m.document.querySelector('.t-greet em').textContent, 'bLéab', 'prénom du visiteur, balises retirées');
   await m.DemoTour.demarrer({ lang: 'fr' });
   m.document.querySelector('.tour-bulle').click();
   await attendre(() => m.location.hash.startsWith('#/revise') && /espacée/.test(m.document.querySelector('.tour-bulle')?.textContent || ''));
   m.DemoTour.arreter();
 
+  // 8. Démo Lanyard : les événements publics s'affichent, le stockage reste sous « demo:lanyard: »
+  const { window: ly } = ouvrir('demos/lanyard/');
+  await attendre(() => !/Chargement/.test(ly.document.getElementById('main').textContent), 5000);
+  assert.ok(ly.document.getElementById('main').textContent.length > 200, 'événements affichés');
+  ly.localStorage.setItem('ev-fav', '[]');
+  assert.deepEqual(ly.__clesReelles().filter((k) => !k.startsWith('demo:lanyard:')), [], 'clés hors du préfixe (Lanyard)');
+
+  // 9. Démo Parcours Certifs : cocher fait avancer l'anneau, la progression reste sous « demo:certifs: »
+  const { window: pc } = ouvrir('demos/certifs/');
+  await attendre(() => pc.document.getElementById('n')?.textContent === '3');
+  assert.match(pc.document.getElementById('nom').textContent, /HubSpot – AEO/, 'prochaine = première non cochée');
+  pc.document.querySelector('[data-id="hs-aeo"]').click();
+  assert.equal(pc.document.getElementById('n').textContent, '4');
+  assert.match(pc.document.getElementById('nom').textContent, /PMI – Generative/);
+  assert.deepEqual(JSON.parse(pc.__clesReelles().includes('demo:certifs:progress') && pc.localStorage.getItem('progress')), ['an-fluency', 'g-genai', 'hs-aeo', 'oa-found']);
+  assert.deepEqual(pc.__clesReelles().filter((k) => !k.startsWith('demo:certifs:')), [], 'clés hors du préfixe (Certifs)');
+  pc.document.querySelector('[data-niveau="5"]').click();
+  assert.equal(pc.document.querySelectorAll('#liste .ligne').length, 3, 'niveau 5 : 3 certifications');
+
   assert.deepEqual(erreurs, [], 'aucune erreur JavaScript');
-  console.log('OK — page, langue, réinitialisation, sous le capot, trace, étude de cas, démo d’exemple, démo Major');
+  console.log('OK — page, langue, réinitialisation, sous le capot, trace, étude de cas, démo d’exemple, démos Major, Lanyard et Certifs');
   process.exit(0);
-})().catch((e) => { console.error('ÉCHEC —', e.message, erreurs); process.exit(1); });
+})().catch((e) => { console.error('ÉCHEC —', e.message, erreurs); console.error(e.actual ?? ''); process.exit(1); });

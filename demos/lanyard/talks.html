@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talks · Lanyard</title>
+<script src="/assets/demo-store.js" data-prefixe="lanyard"></script>
+<link rel="stylesheet" href="lanyard.css">
+<style>
+/* Talks: one centered column. List grouped by event then topic (folds); a talk opens as a calm reading page. */
+.prog{height:4px;border-radius:2px;background:var(--sunk);overflow:hidden;margin:-12px 0 24px}.prog i{display:block;height:100%;background:var(--ok)}
+.evh2{font:700 22px/1.2 var(--display);letter-spacing:-.015em;margin:44px 0 4px}
+.tph{font-size:16px;font-weight:650;padding:16px 0}
+.read .eyebrow{margin:0 0 8px;color:var(--ink2);font-size:14px;font-weight:550}.read .eyebrow a{color:inherit}
+.read h1{font-size:32px}
+.who{color:var(--ink2);margin:10px 0 18px;font-size:16px}
+.btn.on{color:var(--accent-ink);border-color:var(--accent)}.btn.ok{color:var(--ok);border-color:var(--ok)}
+.subtabs .n.hit{background:var(--accent-bg);color:var(--accent-ink);border-radius:6px;padding:0 6px}
+.quick{background:var(--sunk);border-left:3px solid var(--accent);border-radius:4px var(--r) var(--r) 4px;padding:16px 20px;font-size:17px;line-height:1.6;font-weight:500;margin:0}
+.sec h3{margin:32px 0 8px}
+.sec p{margin:0 0 12px;font-size:16px;line-height:1.7}
+.tnote{color:var(--ink2);font-size:14px;border-top:1px solid var(--line);margin-top:28px;padding-top:12px}
+.tx{white-space:pre-wrap;font-size:16px;line-height:1.75}
+mark{background:#ffd27a;color:#17171a;border-radius:3px;padding:0 1px}
+.mine{margin-top:40px}.mine textarea{min-height:120px}.mine .r{color:var(--ink3);font-size:13px;margin-top:6px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:40px}.pn .btn{max-width:48%;white-space:normal;text-align:left;padding:10px 14px;min-height:0;line-height:1.35}
+.pn .btn:last-child{margin-left:auto;text-align:right}
+.cards{display:grid;gap:10px;margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;cursor:pointer}.card:hover{border-color:var(--ink3)}
+.card .t{font-weight:650;font-size:16px;line-height:1.35}.card .m{color:var(--ink2);font-size:13.5px;margin:3px 0 8px}.card p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:0 0 28px}
+.stat{background:var(--sunk);border-radius:var(--r);padding:16px 18px}.stat b{display:block;font:700 28px/1.1 var(--display);font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--ink2)}
+.kbd{color:var(--ink3);font-size:13px;margin-top:40px}
+kbd{font:600 11px var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 4px;background:var(--panel)}
+@media print{.acts,.subtabs,.mine,.pn,.kbd,.back{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="index.html#today"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17171a"/><path d="M10.6 8.2v13.6h9" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="23.6" cy="21.8" r="2.6" fill="#ff5a1f"/></svg><span>Lanyard</span></a>
+  <nav class="nav" aria-label="Lanyard">
+    <a href="index.html#today" data-v="today"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/></svg><span class="l">Accueil</span></a>
+    <a href="index.html#agenda" data-v="agenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg><span class="l">Agenda</span></a>
+    <a href="talks.html" data-v="talks" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 4v16M8 8v8M16 7v10M4 11v2M20 10v4"/></svg><span class="l">Talks</span></a>
+    <a href="index.html#people" data-v="people"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.7a3.5 3.5 0 0 1 0 6.6M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span class="l">Réseau</span></a>
+    <a href="index.html#linkedin" data-v="linkedin"><svg viewBox="0 0 24 24"><path d="M5 4.5h14v11H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg><span class="l">Posts</span></a>
+  </nav>
+  <input class="search" id="q" type="search" placeholder="Chercher dans les talks" aria-label="Rechercher dans les talks" autocomplete="off">
+</div></header>
+<main id="main" aria-live="polite"><div class="page" id="read"><p class="muted">Chargement…</p></div></main>
+<footer class="foot" id="foot"></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const NAT=window.NATIVE_STATE,post=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.save;
+if(NAT)document.documentElement.classList.add("native");
+$("foot").textContent=NAT?"Tout reste sur ce Mac.":"Version web : favoris et notes restent dans ce navigateur.";
+const init=(NAT&&NAT.talks)||store.get("talks-state",{});
+const S={fav:new Set(init.fav||[]),read:new Set(init.read||[]),notes:init.notes||{}};
+let saveT;
+const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{const b={fav:[...S.fav],read:[...S.read],notes:S.notes};NAT&&post?post.postMessage({talks:b}):store.set("talks-state",b)},300)};
+// Called by the app when it comes back to the front; this page is the only writer of talk state, so nothing to merge.
+window.applyNative=()=>{};
+
+let T=[],cur=null,tab="sum",filter="all",q="";
+const OPEN=new Set();   // topics opened by click
+const norm=s=>String(s??"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const count=(txt,nq)=>{let n=0,i=0;const h=norm(txt);while((i=h.indexOf(nq,i))>-1){n++;i+=nq.length}return n};
+// Accent-insensitive highlight: normalise char by char and map positions back to the original text.
+function hl(txt){const s=String(txt??"");const nq=norm(q.trim());if(!nq)return esc(s);
+  const map=[];let flat="";for(let i=0;i<s.length;i++){for(const c of norm(s[i])){flat+=c;map.push(i)}}
+  let out="",last=0,i=0;while((i=flat.indexOf(nq,i))>-1){const a=map[i],b=map[i+nq.length-1]+1;if(a>=last){out+=esc(s.slice(last,a))+"<mark>"+esc(s.slice(a,b))+"</mark>";last=b}i+=nq.length}
+  return out+esc(s.slice(last))}
+const sumText=t=>[t.t,t.who,t.j.quick,...t.j.detailed.flat(),t.j.note||""].join("\n");
+function snippet(t,nq){for(const txt of [t.j.quick,...t.j.detailed.map(d=>d[1]),t.j.fr,t.j.raw]){const i=norm(txt).indexOf(nq);if(i>-1){const a=Math.max(0,i-50);return(a?"…":"")+String(txt).slice(a,i+nq.length+70)+"…"}}return""}
+const hits=t=>{const nq=norm(q.trim());return nq?{sum:count(sumText(t),nq),fr:count(t.j.fr,nq),raw:count(t.j.raw,nq)}:null};
+
+// List: grouped by event, then topic (folds, closed unless searching); search shows hit counts and a snippet.
+function list(){
+  const nq=norm(q.trim());
+  const shown=T.filter(t=>(filter==="fav"?S.fav.has(t.id):filter==="todo"?!S.read.has(t.id):true)&&(!nq||(t.h=hits(t),t.h.sum+t.h.fr+t.h.raw>0)));
+  const nr=T.filter(t=>S.read.has(t.id)).length,words=T.reduce((n,t)=>n+t.j.raw.split(/\s+/).length,0),evs=new Set(T.map(t=>t.ev)).size;
+  let h="",ev="",tp="";
+  for(const t of shown){
+    if(t.ev!==ev){if(tp)h+="</div></details>";ev=t.ev;tp="";h+=`<h2 class="evh2">${esc(t.evName)}</h2>`}
+    if(t.topic!==tp){if(tp)h+="</div></details>";tp=t.topic;const k=ev+"|"+tp;
+      h+=`<details class="fold tpf" data-k="${esc(k)}"${OPEN.has(k)||nq||filter!=="all"?" open":""}><summary class="tph">${esc(tp)}<span class="c">${shown.filter(x=>x.ev===ev&&x.topic===tp).length} talks</span></summary><div class="cards">`}
+    const n=nq?t.h.sum+t.h.fr+t.h.raw:0;
+    h+=`<div class="card" data-id="${t.id}" tabindex="0" role="link"><div class="t">${S.fav.has(t.id)?"★ ":""}${hl(t.t)}</div><div class="m">${esc(t.who)} · ${esc(t.when)}${S.read.has(t.id)?" · ✓ relu":""}</div><p>${nq?`<b>${n} occurrence${n>1?"s":""}</b> · ${hl(snippet(t,nq))}`:hl(t.j.quick)}</p>${S.notes[t.id]&&!nq?`<p class="m" style="margin-top:8px">Note : ${esc(S.notes[t.id].slice(0,140))}${S.notes[t.id].length>140?"…":""}</p>`:""}</div>`;
+  }
+  if(tp)h+="</div></details>";
+  $("read").className="page";
+  $("read").innerHTML=`<header class="page-head"><h1>Talks</h1><p>${T.length} talk${T.length>1?"s":""} · ${nr} relu${nr>1?"s":""}${nq?` · ${shown.length} pour « ${esc(q.trim())} »`:""}</p></header>
+  <div class="prog" aria-hidden="true"><i style="width:${T.length?100*nr/T.length:0}%"></i></div>
+  ${nq?"":`<div class="stats"><div class="stat"><b>${T.length}</b><span>talks enregistrés</span></div><div class="stat"><b>${evs}</b><span>événement${evs>1?"s":""}</span></div><div class="stat"><b>${Math.round(words/1000)}k</b><span>mots transcrits</span></div><div class="stat"><b>${S.fav.size}</b><span>favori${S.fav.size>1?"s":""}</span></div></div>`}
+  <div class="filters"><div class="seg" role="group" aria-label="Filtre">${[["all","Tous"],["fav","Favoris"],["todo","À relire"]].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${filter===k}">${l}</button>`).join("")}</div></div>
+  ${h||`<div class="empty" style="margin-top:24px">${nq?"Rien trouvé pour « "+esc(q)+" ».":filter==="fav"?"Pas encore de favoris : mets une ★ sur un talk pour le garder ici.":"Tout est relu. Bravo !"}</div>`}
+  <p class="kbd"><kbd>/</kbd> chercher · <kbd>←</kbd> <kbd>→</kbd> talk précédent / suivant · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> résumé / traduction / transcription · <kbd>F</kbd> favori · <kbd>L</kbd> relu · <kbd>Échap</kbd> retour</p>`;
+}
+
+// Photos: thumbnails open full size in a <dialog>; a click anywhere closes it.
+const gal=(L,cap,num)=>`<div class="gal">${L.map((s,i)=>`<a class="ph" href="${esc(s)}" data-cap="${esc(cap)}"><img loading="lazy" src="${esc(s)}" alt="${esc(cap)}">${num?`<span class="no">${i+1}</span>`:""}</a>`).join("")}</div>`;
+function lb(src,cap){let d=document.getElementById("lb");if(!d){d=document.createElement("dialog");d.id="lb";d.onclick=()=>d.close();document.body.append(d)}d.innerHTML=`<img src="${esc(src)}" alt=""><p>${esc(cap)}</p>`;d.showModal()}
+function view(){
+  if(!cur)return list();
+  const t=cur,j=t.j,h=hits(t)||{},i=T.indexOf(t),pv=T[i-1],nx=T[i+1];
+  const tb=(k,l)=>`<button role="tab" type="button" data-tab="${k}" aria-selected="${tab===k}">${l}${h[k]?`<span class="n hit">${h[k]}</span>`:""}</button>`;
+  const body=tab==="sum"?`<p class="quick">${hl(j.quick)}</p><div class="sec">${j.detailed.map(([a,b])=>`<h3>${hl(a)}</h3><p>${hl(b)}</p>`).join("")}</div>${j.note?`<p class="tnote">${hl(j.note)}</p>`:""}`
+    :`<div class="tx">${hl(tab==="fr"?j.fr:j.raw)}</div>`;
+  $("read").className="page read";
+  $("read").innerHTML=`<a class="back" href="talks.html" data-id="">← Tous les talks</a><p class="eyebrow"><a href="index.html#ev-${esc(t.ev)}">${esc(t.evName)}</a> · ${esc(t.topic)} · ${esc(t.when)}</p><h1>${hl(t.t)}</h1><div class="who">${hl(t.who)}</div>${(t.ph||[]).length?gal(t.ph,t.who+" · "+t.t):""}
+  <div class="acts"><button class="btn${S.fav.has(t.id)?" on":""}" id="bf">${S.fav.has(t.id)?"★ Favori":"☆ Favori"}</button><button class="btn${S.read.has(t.id)?" ok":""}" id="bl">${S.read.has(t.id)?"✓ Relu":"Marquer comme relu"}</button><button class="btn" id="bc">Copier le résumé</button></div>
+  <div class="subtabs" role="tablist">${tb("sum","Résumé")}${tb("fr","Traduction FR")}${tb("raw","Transcription")}</div>
+  <div role="tabpanel">${body}</div>
+  <div class="mine"><h3><label for="nt">Mes notes</label></h3><textarea class="field" id="nt" placeholder="Ce que j'en retiens, ce que je veux tester, qui contacter…">${esc(S.notes[t.id]||"")}</textarea><div class="r">Enregistré automatiquement.</div></div>
+  <div class="pn">${pv?`<button class="btn" data-id="${pv.id}">← ${esc(pv.t)}</button>`:"<span></span>"}${nx?`<button class="btn" data-id="${nx.id}">${esc(nx.t)} →</button>`:""}</div>`;
+  const m=$("read").querySelector("[role=tabpanel] mark");if(m)m.scrollIntoView({block:"center"});
+}
+
+function open(id){cur=T.find(t=>t.id===id)||null;const h=cur&&hits(cur);tab=h&&!h.sum?(h.fr?"fr":h.raw?"raw":"sum"):"sum";
+  history.replaceState(null,"",cur?"#talk-"+cur.id:location.pathname);view();scrollTo(0,0);document.title=cur?cur.t+" · Lanyard":"Talks · Lanyard"}
+function copy(txt){const done=()=>{$("bc").textContent="Copié ✓";setTimeout(()=>{if($("bc"))$("bc").textContent="Copier le résumé"},1500)};
+  const fb=()=>{const a=document.createElement("textarea");a.value=txt;document.body.append(a);a.select();document.execCommand("copy");a.remove();done()};
+  navigator.clipboard?navigator.clipboard.writeText(txt).then(done,fb):fb()}
+
+document.addEventListener("click",e=>{
+  const ph=e.target.closest("a.ph");if(ph){e.preventDefault();lb(ph.getAttribute("href"),ph.dataset.cap);return}
+  const go=e.target.closest("[data-id]");if(go){e.preventDefault();open(go.dataset.id);return}
+  const tb=e.target.closest("[data-tab]");if(tb){tab=tb.dataset.tab;view();return}
+  const f=e.target.closest("[data-f]");if(f){filter=f.dataset.f;view();return}
+  if(!cur)return;
+  if(e.target.id==="bf"){S.fav.has(cur.id)?S.fav.delete(cur.id):S.fav.add(cur.id);save();view()}
+  if(e.target.id==="bl"){S.read.has(cur.id)?S.read.delete(cur.id):S.read.add(cur.id);save();view()}
+  if(e.target.id==="bc")copy(`${cur.t} — ${cur.who} (${cur.evName}, ${cur.when})\n\n${cur.j.quick}\n\n${cur.j.detailed.map(([a,b])=>a+"\n"+b).join("\n\n")}`);
+});
+document.addEventListener("input",e=>{
+  // Typing a search goes back to the list of matching talks; opening one keeps the highlights.
+  if(e.target.id==="q"){q=e.target.value;cur?open(""):view();return}
+  if(e.target.id==="nt"&&cur){const v=e.target.value;if(v.trim())S.notes[cur.id]=v;else delete S.notes[cur.id];save()}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&e.target.classList.contains("card")){open(e.target.dataset.id);return}
+  if(e.key==="Escape"&&e.target.id==="q"){e.target.value=q="";view();e.target.blur();return}
+  if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+  const i=cur?T.indexOf(cur):-1;
+  if(e.key==="/"){e.preventDefault();$("q").focus()}
+  else if(e.key==="Escape"&&cur)open("");
+  else if(e.key==="ArrowRight"&&cur&&i<T.length-1){e.preventDefault();open(T[i+1].id)}
+  else if(e.key==="ArrowLeft"&&cur){e.preventDefault();open(i>0?T[i-1].id:"")}
+  else if(cur&&"123".includes(e.key)){tab=["sum","fr","raw"][+e.key-1];view()}
+  else if(cur&&(e.key==="f"||e.key==="l")){$(e.key==="f"?"bf":"bl").click()}
+});
+const fromHash=()=>{const m=location.hash.match(/^#talk-([a-z0-9-]+)$/);if(m&&(!cur||cur.id!==m[1]))open(m[1])};
+window.addEventListener("hashchange",fromHash);
+document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)e.target.open?OPEN.add(k):OPEN.delete(k)},true);
+
+(async()=>{
+  try{
+    const d=await (await fetch("events.json")).json();
+    const list=[];
+    for(const ev of d.events)for(const t of ev.talks||[]){
+      const k=t.f.replace(/^.*\//,"").replace(/\.json$/,""),[day,hour]=t.when.split(" · ");
+      const tp=t.topic||"Autres sujets",tops=[...new Set((ev.talks||[]).map(x=>x.topic||"Autres sujets"))];
+      list.push({...t,id:ev.id+"-"+k,ev:ev.id,evName:ev.name,start:ev.start,day,hour:hour||"",topic:tp,ti:tops.indexOf(tp)});
+    }
+    const got=await Promise.all(list.map(async t=>{try{t.j=await (await fetch(t.f)).json();return t}catch(e){return null}}));
+    // Newest event first; inside an event, by topic, then programme order (file names are day-slot).
+    T=got.filter(Boolean).sort((a,b)=>b.start.localeCompare(a.start)||a.ti-b.ti||a.f.localeCompare(b.f,undefined,{numeric:true}));
+  }catch(e){$("read").innerHTML='<div class="empty">Impossible de lire les talks. Relance l\'app.</div>';return}
+  view();fromHash();
+})();
+}
+</script>
+<script src="/assets/tour.js"></script>
+</body>
+</html>

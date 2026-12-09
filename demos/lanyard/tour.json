@@ -1,0 +1,6 @@
+[
+ {"aller": "#today", "cible": "[data-tour=\"page\"]", "texte": {"fr": "L’accueil : les prochains événements tech & IA gratuits à Paris, triés par une IA puis vérifiés à la main.", "en": "Home: upcoming free tech & AI events in Paris, sorted by an AI then checked by hand."}},
+ {"aller": "#agenda", "cible": "[data-tour=\"agenda\"]", "texte": {"fr": "L’agenda complet. Cochez « j’y vais » : vos choix restent dans votre navigateur.", "en": "The full agenda. Tick “going”: your choices stay in your browser."}},
+ {"aller": "#people", "cible": "[data-tour=\"reseau\"]", "texte": {"fr": "Le réseau : les intervenants à rencontrer, événement par événement.", "en": "Network: the speakers worth meeting, event by event."}},
+ {"cible": "[data-tour=\"recherche\"]", "texte": {"fr": "Recherche instantanée. Sur le Mac, la même base alimente un widget de bureau et des rappels J-14, J-7, J-2.", "en": "Instant search. On the Mac, the same data feeds a desktop widget and reminders 14, 7 and 2 days ahead."}}
+]

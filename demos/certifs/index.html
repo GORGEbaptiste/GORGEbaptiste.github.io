@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcours Certifs IA · démo</title>
+<script src="/assets/demo-store.js" data-prefixe="certifs"></script>
+<style>
+  /* Port web du widget SwiftUI (App.swift) : même catalogue, même logique, effet « verre » imité en CSS. */
+  :root { --n1: #34c7be; --n2: #30b0c7; --n3: #0a84ff; --n4: #5e5ce6; --n5: #bf5af2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font: 13px/1.35 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; color: #f5f5f7; overflow: hidden;
+    background: radial-gradient(1200px 700px at 20% 110%, #ff8a5c 0%, transparent 55%), radial-gradient(900px 600px at 85% -10%, #6a5cff 0%, transparent 60%), linear-gradient(160deg, #1d2547, #3b2a5c 55%, #7a3d5e); }
+  .barre { height: 26px; display: flex; align-items: center; gap: 18px; padding: 0 14px; background: #0006; backdrop-filter: blur(20px); font-size: 13px; }
+  .barre b { font-weight: 600; } .barre .d { margin-left: auto; opacity: .85; }
+  .panneau { position: absolute; top: 44px; right: 24px; width: 344px; display: grid; gap: 8px; }
+  .verre { background: #ffffff1f; border: 1px solid #ffffff33; backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); border-radius: 22px; box-shadow: 0 10px 30px #0004, inset 0 1px #ffffff40; }
+  .entete { display: flex; align-items: center; gap: 12px; padding: 12px; cursor: pointer; user-select: none; }
+  .anneau { position: relative; width: 52px; height: 52px; flex: none; }
+  .anneau svg { transform: rotate(-90deg); }
+  .compte { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1; }
+  .compte b { font: 700 15px ui-rounded, -apple-system, system-ui; } .compte small { font: 600 8px ui-rounded, system-ui; opacity: .6; }
+  .txt { flex: 1; min-width: 0; }
+  .txt .niv { font-size: 10px; font-weight: 700; } .txt .nom { font-size: 13px; font-weight: 600; } .txt .sous { font-size: 11px; opacity: .65; }
+  .txt div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rond { width: 26px; height: 26px; border-radius: 50%; display: grid; place-content: center; color: inherit; text-decoration: none; font-weight: 700; flex: none; }
+  .chevron { opacity: .6; transition: transform .32s; } .ouvert .chevron { transform: rotate(180deg); }
+  .niveaux { display: flex; gap: 6px; }
+  .niveaux button { flex: 1; border: 1px solid #ffffff33; border-radius: 999px; background: #ffffff1a; color: inherit; padding: 5px 0; font: 700 11px ui-rounded, system-ui; cursor: pointer; line-height: 1.1; }
+  .niveaux button small { display: block; font-size: 9.5px; opacity: .85; font-weight: 600; }
+  .niveaux button.choisi { color: #fff; border-color: transparent; }
+  .liste { padding: 8px; }
+  .titre { display: flex; align-items: center; gap: 6px; padding: 0 8px 2px; } .titre i { width: 7px; height: 7px; border-radius: 50%; } .titre span { opacity: .65; font-size: 11px; }
+  .ligne { display: flex; align-items: center; gap: 9px; padding: 5px 8px; border-radius: 10px; }
+  .ligne:hover { background: #ffffff14; }
+  .coche { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #ffffff59; background: none; padding: 0; cursor: pointer; flex: none; color: #fff; font-size: 11px; line-height: 15px; }
+  .ligne .t { flex: 1; min-width: 0; } .ligne .t div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ligne .n { font-size: 12px; font-weight: 500; } .ligne .m { font-size: 10px; opacity: .65; } .etoiles { color: #ff9f0a; }
+  .fait .n { text-decoration: line-through; opacity: .6; }
+  .ligne a { opacity: .35; color: inherit; text-decoration: none; font-size: 15px; } .ligne:hover a { opacity: 1; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="barre"><b></b><b>Parcours Certifs</b><span>Fichier</span><span>Édition</span><span class="d" id="heure"></span></div>
+
+<div class="panneau" id="panneau">
+  <div class="verre entete" id="entete" data-tour="entete">
+    <div class="anneau"><svg width="52" height="52" viewBox="0 0 52 52">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34c7be"/><stop offset=".5" stop-color="#0a84ff"/><stop offset="1" stop-color="#bf5af2"/></linearGradient></defs>
+      <circle cx="26" cy="26" r="23" fill="none" stroke="#ffffff2a" stroke-width="6"/>
+      <circle id="arc" cx="26" cy="26" r="23" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 999"/>
+    </svg><div class="compte"><b id="n">0</b><small id="total"></small></div></div>
+    <div class="txt"><div class="niv" id="niv"></div><div class="nom" id="nom"></div><div class="sous" id="sous"></div></div>
+    <a class="rond verre" id="ouvrir" target="_blank" rel="noopener" title="Ouvrir la prochaine formation">↗</a>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="niveaux" id="niveaux" data-tour="niveaux" hidden></div>
+  <div class="verre liste" id="liste" data-tour="liste" hidden></div>
+</div>
+
+<script>
+  // Catalogue recopié de Shared.swift (ordre = niveau, puis valeur recruteurs).
+  const NIVEAUX = [['Découverte', 'Sans prérequis'], ['Bases métier', 'Sans code'], ['Outils & automatisation', 'No-code avancé'], ['Technique', 'Python / SQL requis'], ['Expert', 'Le plus exigeant']];
+  const C = (id, name, domain, duration, url, level, value) => ({ id, name, domain, duration, url, level, value });
+  const CERTS = [
+    C('g-genai', 'Google Skills – Generative AI Fundamentals', 'IA', '≈ 2 h 15', 'https://www.skills.google/course_templates/536', 1, 2),
+    C('oa-found', 'OpenAI Academy – AI Foundations', 'IA', '≈ 1 h 30', 'https://openai.com/index/openai-certificate-courses/', 1, 2),
+    C('an-fluency', 'Anthropic Academy – AI Fluency', 'IA', '3–4 h', 'https://anthropic.skilljar.com/ai-fluency-framework-foundations', 1, 2),
+    C('hs-aeo', 'HubSpot – AEO Fundamentals', 'Marketing', '≈ 1–2 h', 'https://offers.hubspot.com/academy-aeo-certifications', 1, 1),
+    C('pmi-083', 'PMI – Generative AI Overview for PMs', 'Gestion de projet', '1 h', 'https://www.pmi.org/shop/p-/elearning/EL083', 1, 1),
+    C('ga4', 'Google Analytics (GA4) – Skillshop', 'Data · Marketing', '≈ 5 h + exam 75 min', 'https://support.google.com/analytics/answer/15068052', 2, 3),
+    C('ibm-ai', 'IBM SkillsBuild – AI Fundamentals', 'IA', '10 h+', 'https://skillsbuild.org/college-students/course-catalog/artificial-intelligence-fundamentals', 2, 2),
+    C('eoai', 'Elements of AI', 'IA', '20–50 h', 'https://www.elementsofai.com/', 2, 2),
+    C('cisco-cyber', 'Cisco – Introduction to Cybersecurity', 'Cybersécurité', '6 h', 'https://www.netacad.com/courses/introduction-to-cybersecurity', 2, 2),
+    C('hs-inbound', 'HubSpot – Inbound Marketing', 'Marketing', '≈ 4 h', 'https://academy.hubspot.com/courses/inbound-marketing', 2, 2),
+    C('pmi-173', 'PMI – GenAI + Prompt Engineering for PMs', 'Gestion de projet', '6 h', 'https://www.pmi.org/shop/p-/elearning/practical-application-of-generative-ai-for-project-managers/el173', 2, 1),
+    C('aws-quest', 'AWS Cloud Quest – GenAI Practitioner', 'Cloud · IA', '≈ 10 h', 'https://skillbuilder.aws/learn/5YB3FCEE1H/aws-cloud-quest-generative-ai-practitioner/26A81MG83V', 3, 3),
+    C('sf-agent', 'Salesforce Trailhead – Agentblazer', 'CRM · IA', '10 h 45', 'https://trailhead.salesforce.com/content/learn/trails/become-an-agentblazer-champion', 3, 3),
+    C('cisco-data', 'Cisco – Data Analytics Essentials', 'Data', '30 h', 'https://www.netacad.com/courses/data-analytics-essentials', 3, 2),
+    C('make', 'Make Academy – Foundation + AI Automation', 'Automatisation', '3 h 30', 'https://academy.make.com/bundles/foundation', 3, 2),
+    C('ms-applied', 'Microsoft Applied Skills (IA)', 'Cloud · IA', '≈ 2 h exam + prépa', 'https://learn.microsoft.com/en-us/credentials/applied-skills/get-started-developing-agents-in-microsoft-foundry/', 4, 4),
+    C('aws-agentic', 'AWS – Microcredentials Agentic AI', 'Cloud · IA', 'exam 90 min + prépa', 'https://skillbuilder.aws/learn/32Y249P272/aws-agentic-ai-demonstrated/TTAJ5WKYTS', 4, 4),
+    C('an-api', 'Anthropic Academy – Claude API + MCP', 'IA', '≈ 8 h', 'https://anthropic.skilljar.com/claude-with-the-anthropic-api', 4, 3),
+    C('mlcc', 'Google – Machine Learning Crash Course', 'IA', '≈ 15 h', 'https://developers.google.com/machine-learning/crash-course', 4, 3),
+    C('kaggle', 'Kaggle Learn – Python, SQL, Intro to ML', 'Data · IA', '≈ 11 h', 'https://www.kaggle.com/learn/python', 4, 2),
+    C('cs50ai', 'Harvard CS50 – AI with Python', 'IA', '70–210 h (7 sem.)', 'https://cs50.harvard.edu/ai/', 5, 5),
+    C('hf-agents', 'Hugging Face – Agents Course', 'IA', '≈ 15–20 h', 'https://huggingface.co/learn/agents-course', 5, 4),
+    C('fcc-db', 'freeCodeCamp – Relational Databases', 'Data', '≈ 300 h', 'https://www.freecodecamp.org/learn/relational-databases-v9/', 5, 3),
+  ];
+  const COUL = (n) => `var(--n${n})`;
+  const etoiles = (v) => '★'.repeat(v);
+  const $ = (id) => document.getElementById(id);
+
+  // Progress.load / save : un tableau d'identifiants (localStorage au lieu de progress.json).
+  // Stockage bloqué (navigation privée stricte) : on garde en mémoire et on le dit.
+  const CONNUS = new Set(CERTS.map((c) => c.id));
+  const DEPART = ['g-genai', 'oa-found', 'an-fluency'];
+  let fait, stockage = true;
+  try { const brut = localStorage.getItem('progress'); fait = new Set((brut ? JSON.parse(brut) : DEPART).filter((id) => CONNUS.has(id))); }
+  catch (e) { stockage = false; fait = new Set(DEPART); }
+  const sauver = () => { try { localStorage.setItem('progress', JSON.stringify([...fait].sort())); } catch (e) { stockage = false; } };
+
+  let ouvert = true, niveau = 1;
+  const suivante = () => CERTS.find((c) => !fait.has(c.id));
+
+  function afficher() {
+    const s = suivante();
+    $('n').textContent = fait.size; $('total').textContent = '/' + CERTS.length;
+    $('arc').setAttribute('stroke-dasharray', `${(2 * Math.PI * 23 * fait.size) / CERTS.length} 999`);
+    $('niv').textContent = s ? `N${s.level} · ${NIVEAUX[s.level - 1][0].toUpperCase()}` : 'PARCOURS TERMINÉ';
+    $('niv').style.color = COUL(s ? s.level : 5);
+    $('nom').textContent = s ? s.name : `Les ${CERTS.length} certifications sont validées`;
+    $('sous').textContent = !stockage ? 'Progression non enregistrée (navigation privée)' : s ? `Prochaine étape · ${s.duration} · ${etoiles(s.value)}` : 'Bravo !';
+    $('ouvrir').hidden = !s; if (s) $('ouvrir').href = s.url;
+    $('panneau').classList.toggle('ouvert', ouvert);
+    $('niveaux').hidden = $('liste').hidden = !ouvert;
+
+    $('niveaux').innerHTML = NIVEAUX.map(([titre, sous], i) => {
+      const items = CERTS.filter((c) => c.level === i + 1), n = items.filter((c) => fait.has(c.id)).length, choisi = i + 1 === niveau;
+      return `<button class="${choisi ? 'choisi' : ''}" style="${choisi ? `background:${COUL(i + 1)}` : ''}" data-niveau="${i + 1}" title="${titre} · ${sous}">N${i + 1}<small>${n === items.length ? '✓' : `${n}/${items.length}`}</small></button>`;
+    }).join('');
+
+    const [titre, sous] = NIVEAUX[niveau - 1];
+    $('liste').innerHTML = `<div class="titre"><i style="background:${COUL(niveau)}"></i><b>${titre}</b><span>${sous}</span></div>` +
+      CERTS.filter((c) => c.level === niveau).map((c) => {
+        const ok = fait.has(c.id);
+        return `<div class="ligne ${ok ? 'fait' : ''}" title="${c.name} · valeur recruteurs ${c.value}/5">
+          <button class="coche" data-id="${c.id}" style="${ok ? `background:${COUL(c.level)};border-color:transparent` : ''}" aria-label="${ok ? 'Marquer comme à faire' : 'Marquer comme obtenue'}">${ok ? '✓' : ''}</button>
+          <div class="t"><div class="n">${c.name}</div><div class="m">${c.domain} · ${c.duration}  <span class="etoiles">${etoiles(c.value)}</span></div></div>
+          <a href="${c.url}" target="_blank" rel="noopener" title="Ouvrir le site de la formation">↗</a></div>`;
+      }).join('');
+  }
+
+  $('entete').addEventListener('click', (e) => {
+    if (e.target.closest('#ouvrir')) return;
+    if (!ouvert) niveau = suivante()?.level ?? 5;
+    ouvert = !ouvert; afficher();
+  });
+  $('niveaux').addEventListener('click', (e) => { const b = e.target.closest('[data-niveau]'); if (b) { niveau = +b.dataset.niveau; afficher(); } });
+  $('liste').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-id]'); if (!b) return;
+    fait.has(b.dataset.id) ? fait.delete(b.dataset.id) : fait.add(b.dataset.id);
+    sauver(); afficher();
+  });
+
+  const h = () => ($('heure').textContent = new Date().toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));
+  h(); setInterval(h, 30000);
+  niveau = suivante()?.level ?? 5;
+  afficher();
+</script>
+<script src="/assets/tour.js"></script>
+</body>
+</html>

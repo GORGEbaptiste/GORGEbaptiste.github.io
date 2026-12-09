@@ -1,0 +1,1 @@
+import"./client-nfPTkQ_0.js";function e(e,t){return e/1e3+t/100}function t(e,t,n,r,i=1.92){let a=0;for(let o=1;o<e.length;o++){let s=(e[o]-e[o-1])/60;if(s<=0||s>.5)continue;let c=Math.min(1,Math.max(0,(t[o]-n)/(r-n)));a+=s*c*.64*Math.exp(i*c)}return a}function n(e,t){return e*t}function r(e){return e.trimp??e.k*n(e.rpe,e.movingMin)}export{r as n,t as r,e as t};

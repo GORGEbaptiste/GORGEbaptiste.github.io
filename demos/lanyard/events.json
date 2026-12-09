@@ -1,0 +1,590 @@
+{
+ "checked": "2026-12-03",
+ "events": [
+  {
+   "id": "fost-2026",
+   "name": "FOST Paris 2026",
+   "start": "2026-12-01",
+   "end": "2026-12-03",
+   "tbc": false,
+   "city": "Paris La Défense",
+   "venue": "CNIT Forest",
+   "region": "paris",
+   "format": "presentiel",
+   "price": "Payant",
+   "free": false,
+   "url": "https://joinfost.io/events/paris",
+   "live": "",
+   "tags": [
+    "Agents",
+    "API",
+    "MCP",
+    "Cloud native",
+    "Souveraineté"
+   ],
+   "summary": "FOST (Future of Software Technologies) réunit 29 événements sous un même toit au CNIT Forest, dont apidays Paris, GenerationAI, Cloud Native AI Summit et Build It Summit. Thème 2026 : des agents IA souverains et résilients. Plus de 500 sessions.",
+   "highlights": [
+    "Retours d'expérience d'équipes passées aux agents de code (Back Market, 320 ingés)",
+    "Architecture composable : API, MCP, skills, sub-agents",
+    "Cloud Native Summit et Digital Resilience Summit sur place"
+   ],
+   "speakers": [
+    {
+     "name": "Patrick Debois",
+     "role": "Père du DevOps, AI-native dev",
+     "st": "confirmé"
+    },
+    {
+     "name": "Nicolas Martignole",
+     "role": "Back Market",
+     "st": "confirmé"
+    },
+    {
+     "name": "Tariq Krim",
+     "role": "Fondateur de Netvibes",
+     "st": "confirmé"
+    },
+    {
+     "name": "Erik Wilde",
+     "role": "Expert API",
+     "st": "confirmé"
+    },
+    {
+     "name": "Pini Reznik",
+     "role": "Cloud native, « Dark Factory »",
+     "st": "confirmé"
+    }
+   ],
+   "tip": "Tes résumés de talks sont dans l’onglet Talks. Le guide jour par jour reste dans l'artefact « Mon FOST 2026 ».",
+   "org": "FOST · Future of Software Technologies"
+  },
+  {
+   "id": "dbx-worldtour-paris-2026",
+   "name": "Data + AI World Tour Paris",
+   "org": "Databricks",
+   "start": "2026-12-08",
+   "end": "2026-12-08",
+   "tbc": false,
+   "city": "Paris",
+   "venue": "Lieu exact envoyé à l'inscription",
+   "region": "paris",
+   "format": "presentiel",
+   "price": "Gratuit",
+   "free": true,
+   "url": "https://www.databricks.com/fr/dataaisummit/worldtour?region=emea",
+   "live": "",
+   "tags": [
+    "Data",
+    "Agents",
+    "IA en entreprise"
+   ],
+   "summary": "L'étape parisienne de la tournée Databricks : keynote, retours d'entreprises sur la data et les agents IA, démos.",
+   "highlights": [
+    "Annonces Databricks reprises du Data + AI Summit",
+    "Cas concrets d'entreprises françaises",
+    "Bon endroit pour rencontrer des équipes data"
+   ],
+   "speakers": [],
+   "tip": "Gratuit, mais les places sur place sont attribuées sur demande : inscris-toi vite.",
+   "access": [
+    {
+     "k": "free",
+     "free": true,
+     "txt": "0 € · inscription",
+     "how": "Tous les événements du World Tour sont gratuits ; inscription obligatoire.",
+     "src": "https://www.databricks.com/fr/dataaisummit/worldtour?region=emea",
+     "checked": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "id": "osxp-2026",
+   "name": "Open Source Experience 2026",
+   "start": "2026-12-09",
+   "end": "2026-12-10",
+   "tbc": false,
+   "city": "Paris",
+   "venue": "Paris Expo Porte de Versailles, Hall 5.2",
+   "region": "paris",
+   "format": "presentiel",
+   "price": "Gratuit (pré-inscription)",
+   "free": true,
+   "url": "https://www.opensource-experience.com/en/",
+   "live": "",
+   "tags": [
+    "Open source",
+    "Souveraineté",
+    "IA ouverte",
+    "Cloud"
+   ],
+   "summary": "Le salon européen de l'open source, 6e édition, sur le thème « Souveraineté, Résilience, Innovation ». Une centaine de conférences, des stands et le village des communautés.",
+   "highlights": [
+    "Modèles d'IA open weights et IA souveraine",
+    "Organisations qui réduisent leur dépendance aux clouds américains",
+    "Couplé à DevOps REX : même lieu, mêmes dates"
+   ],
+   "speakers": [],
+   "tip": "Gratuit sur inscription, réservé aux professionnels : inscris-toi comme étudiant ou alternant. Métro 12, Porte de Versailles.",
+   "access": [
+    {
+     "k": "free",
+     "free": true,
+     "txt": "0 € · pré-inscription",
+     "how": "Gratuit pour les deux jours, sur pré-inscription en ligne.",
+     "src": "https://www.opensource-experience.com/en/",
+     "checked": "2026-12-03"
+    }
+   ],
+   "org": "Systematic Paris-Region"
+  },
+  {
+   "id": "ces-2027",
+   "name": "CES 2027",
+   "start": "2027-01-06",
+   "end": "2027-01-09",
+   "tbc": false,
+   "city": "En ligne",
+   "venue": "En direct depuis Las Vegas",
+   "region": "en-ligne",
+   "format": "en-ligne",
+   "price": "Keynotes gratuites en ligne",
+   "free": true,
+   "url": "https://www.ces.tech/",
+   "live": "https://www.ces.tech/keynote",
+   "tags": [
+    "IA grand public",
+    "Robotique",
+    "Mobilité",
+    "Hardware"
+   ],
+   "summary": "Le plus grand salon tech du monde. On y voit l'IA quitter l'écran : robots, voitures autonomes, PC et objets « AI-native ». Les keynotes sont diffusées en direct.",
+   "highlights": [
+    "Waymo : où en est vraiment la conduite autonome",
+    "Lenovo à la Sphere : PC et agents IA embarqués",
+    "Stellantis : l'IA dans la voiture"
+   ],
+   "speakers": [
+    {
+     "name": "Tekedra Mawakana",
+     "role": "Co-CEO, Waymo",
+     "st": "confirmé"
+    },
+    {
+     "name": "Yuanqing Yang",
+     "role": "CEO, Lenovo",
+     "st": "confirmé"
+    },
+    {
+     "name": "Antonio Filosa",
+     "role": "CEO, Stellantis",
+     "st": "confirmé"
+    },
+    {
+     "name": "Cindy Rose",
+     "role": "CEO, WPP",
+     "st": "confirmé"
+    }
+   ],
+   "tip": "Décalage : 9 h à Las Vegas = 18 h à Paris. Les keynotes restent en replay sur ces.tech.",
+   "access": [
+    {
+     "k": "live",
+     "free": true,
+     "txt": "0 € · keynotes en ligne",
+     "how": "Les keynotes sont diffusées en direct et restent en replay.",
+     "src": "https://www.ces.tech/keynote",
+     "checked": "2026-12-03"
+    }
+   ],
+   "org": "Consumer Technology Association"
+  },
+  {
+   "id": "aie-europe-2027",
+   "name": "AI Engineer Europe 2027",
+   "start": "2027-02-17",
+   "end": "2027-02-19",
+   "tbc": false,
+   "city": "En ligne",
+   "venue": "En direct depuis Londres (ExCeL)",
+   "region": "en-ligne",
+   "format": "en-ligne",
+   "price": "Talks gratuits sur YouTube",
+   "free": true,
+   "url": "https://www.ai.engineer/europe/2027",
+   "live": "https://www.youtube.com/@aiDotEngineer",
+   "tags": [
+    "Agents",
+    "Coding agents",
+    "MCP",
+    "Évals",
+    "Open models"
+   ],
+   "summary": "La conférence des gens qui construisent avec les LLM. Mercredi workshops, jeudi et vendredi keynotes et tracks. Le contenu le plus concret du moment sur les agents.",
+   "highlights": [
+    "Les coulisses des agents de code",
+    "L'avenir de MCP raconté par un de ses créateurs",
+    "« Qu'est-ce que les modèles ratent encore ? »"
+   ],
+   "speakers": [
+    {
+     "name": "David Soria Parra",
+     "role": "Anthropic, co-créateur de MCP",
+     "st": "édition 2026"
+    },
+    {
+     "name": "Matt Pocock",
+     "role": "Formateur TypeScript & IA",
+     "st": "édition 2026"
+    },
+    {
+     "name": "Raia Hadsell",
+     "role": "Google DeepMind",
+     "st": "édition 2026"
+    },
+    {
+     "name": "Peter Steinberger",
+     "role": "Agents de code",
+     "st": "édition 2026"
+    },
+    {
+     "name": "Gergely Orosz",
+     "role": "The Pragmatic Engineer",
+     "st": "édition 2026"
+    },
+    {
+     "name": "Shawn Wang (swyx)",
+     "role": "Latent Space, co-fondateur AI Engineer",
+     "st": "édition 2026"
+    },
+    {
+     "name": "Armin Ronacher",
+     "role": "Créateur de Flask",
+     "st": "édition 2026"
+    },
+    {
+     "name": "Omar Sanseviero",
+     "role": "Google DeepMind, Gemma",
+     "st": "édition 2026"
+    }
+   ],
+   "tip": "Le billet sur place est payant. Les talks sont publiés gratuitement sur la chaîne YouTube @aidotengineer ; le direct 2027 n'est pas encore confirmé.",
+   "access": [
+    {
+     "k": "live",
+     "free": true,
+     "txt": "0 € · talks sur YouTube",
+     "how": "La chaîne AI Engineer publie les talks gratuitement.",
+     "src": "https://www.youtube.com/@aiDotEngineer",
+     "checked": "2026-12-03"
+    }
+   ],
+   "org": "AI Engineer"
+  },
+  {
+   "id": "gtc-2027",
+   "name": "NVIDIA GTC 2027",
+   "start": "2027-03-15",
+   "end": "2027-03-18",
+   "tbc": false,
+   "city": "En ligne",
+   "venue": "En direct depuis San José",
+   "region": "en-ligne",
+   "format": "en-ligne",
+   "price": "Keynote gratuite en ligne",
+   "free": true,
+   "url": "https://www.nvidia.com/en-us/gtc/",
+   "live": "https://www.nvidia.com/en-us/gtc/",
+   "tags": [
+    "GPU",
+    "Infrastructure IA",
+    "Robotique",
+    "IA physique"
+   ],
+   "summary": "La conférence de NVIDIA, là où s'annoncent les puces et l'infrastructure qui font tourner l'IA. Événement hybride avec sessions en ligne.",
+   "highlights": [
+    "La keynote de Jensen Huang : nouvelles puces et feuille de route",
+    "Robotique et « IA physique »",
+    "Des centaines de sessions techniques en ligne"
+   ],
+   "speakers": [
+    {
+     "name": "Jensen Huang",
+     "role": "CEO, NVIDIA",
+     "st": "habituel"
+    }
+   ],
+   "tip": "Inscription obligatoire (ouverture à venir) : choisis l'option « keynote en direct ».",
+   "access": [
+    {
+     "k": "live",
+     "free": true,
+     "txt": "0 € · en ligne",
+     "how": "Keynote et sessions en ligne, inscription gratuite requise.",
+     "src": "https://www.nvidia.com/en-us/gtc/",
+     "checked": "2026-12-03"
+    }
+   ],
+   "org": "NVIDIA"
+  },
+  {
+   "id": "aws-paris-2027",
+   "name": "AWS Summit Paris 2027",
+   "start": "2027-04-01",
+   "end": "2027-04-01",
+   "tbc": true,
+   "city": "Paris",
+   "venue": "Palais des Congrès (à confirmer)",
+   "region": "paris",
+   "format": "presentiel",
+   "price": "Gratuit",
+   "free": true,
+   "url": "https://aws.amazon.com/fr/events/summits/paris/",
+   "live": "",
+   "tags": [
+    "Cloud",
+    "IA générative",
+    "Agents"
+   ],
+   "summary": "La journée gratuite d'AWS à Paris : keynote, sessions par niveau, démos Bedrock et agents. En 2026, c'était le 1er avril.",
+   "highlights": [
+    "Sessions agents et Bedrock, du débutant à l'expert",
+    "Pratique pour avancer la certif AWS Agentic AI",
+    "Village startups"
+   ],
+   "speakers": [],
+   "tip": "Gratuit sur inscription. Date exacte pas encore publiée (avril d'après les éditions passées).",
+   "access": [
+    {
+     "k": "free",
+     "free": true,
+     "txt": "0 € · inscription",
+     "how": "Gratuit, inscription obligatoire.",
+     "src": "https://aws.amazon.com/fr/events/summits/paris/",
+     "checked": "2026-12-03"
+    }
+   ],
+   "org": "Amazon Web Services"
+  },
+  {
+   "id": "gcnext-2027",
+   "name": "Google Cloud Next 2027",
+   "org": "Google Cloud",
+   "start": "2027-04-13",
+   "end": "2027-04-15",
+   "tbc": false,
+   "city": "En ligne",
+   "venue": "En direct depuis Las Vegas",
+   "region": "en-ligne",
+   "format": "en-ligne",
+   "price": "Keynotes gratuites en ligne",
+   "free": true,
+   "url": "https://cloud.google.com/next",
+   "live": "https://cloud.google.com/next",
+   "tags": [
+    "Cloud",
+    "Gemini",
+    "Agents"
+   ],
+   "summary": "La grande conférence Google Cloud : nouveautés Gemini pour les entreprises, agents, infrastructure IA.",
+   "highlights": [
+    "Keynote d'ouverture et keynote développeurs en direct",
+    "Livestreams développeurs quotidiens (format 2026)"
+   ],
+   "speakers": [],
+   "tip": "Keynotes en accès libre d'après les éditions passées ; inscription pas encore ouverte.",
+   "access": [
+    {
+     "k": "live",
+     "free": true,
+     "txt": "0 € · keynotes en direct",
+     "how": "Diffusion en ligne, sans billet.",
+     "src": "https://cloud.google.com/next",
+     "checked": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "id": "io-2027",
+   "name": "Google I/O 2027",
+   "start": "2027-05-18",
+   "end": "2027-05-19",
+   "tbc": true,
+   "city": "En ligne",
+   "venue": "En direct depuis Mountain View",
+   "region": "en-ligne",
+   "format": "en-ligne",
+   "price": "Gratuit en ligne",
+   "free": true,
+   "url": "https://io.google/",
+   "live": "https://io.google/",
+   "tags": [
+    "Gemini",
+    "Android",
+    "Agents",
+    "Dev"
+   ],
+   "summary": "La conférence développeurs de Google : nouvelles versions de Gemini, outils IA pour coder, Android. Diffusée gratuitement.",
+   "highlights": [
+    "Annonces Gemini et agents",
+    "Sessions techniques gratuites après la keynote",
+    "Codelabs pour pratiquer"
+   ],
+   "speakers": [
+    {
+     "name": "Sundar Pichai",
+     "role": "CEO, Google",
+     "st": "habituel"
+    },
+    {
+     "name": "Demis Hassabis",
+     "role": "CEO, Google DeepMind",
+     "st": "habituel"
+    }
+   ],
+   "tip": "Dates pas encore annoncées : mi ou fin mai d'après les éditions passées.",
+   "access": [
+    {
+     "k": "live",
+     "free": true,
+     "txt": "0 € · en ligne",
+     "how": "Keynote et sessions diffusées gratuitement.",
+     "src": "https://io.google/",
+     "checked": "2026-12-03"
+    }
+   ],
+   "org": "Google"
+  },
+  {
+   "id": "build-2027",
+   "name": "Microsoft Build 2027",
+   "org": "Microsoft",
+   "start": "2027-05-18",
+   "end": "2027-05-20",
+   "tbc": true,
+   "city": "En ligne",
+   "venue": "En direct depuis Seattle ou San Francisco",
+   "region": "en-ligne",
+   "format": "en-ligne",
+   "price": "Gratuit en ligne",
+   "free": true,
+   "url": "https://build.microsoft.com/",
+   "live": "https://build.microsoft.com/",
+   "tags": [
+    "Dev",
+    "Agents",
+    "Copilot",
+    "Azure"
+   ],
+   "summary": "La conférence développeurs de Microsoft : Copilot, agents, Azure AI, GitHub.",
+   "highlights": [
+    "Keynote de Satya Nadella",
+    "Sessions techniques en ligne gratuites"
+   ],
+   "speakers": [],
+   "tip": "Dates pas encore annoncées (mai ou juin d'après les éditions passées). L'édition en ligne a toujours été gratuite.",
+   "access": [
+    {
+     "k": "live",
+     "free": true,
+     "txt": "0 € · en ligne",
+     "how": "Inscription gratuite à la version en ligne.",
+     "src": "https://build.microsoft.com/",
+     "checked": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "id": "vivatech-2027",
+   "name": "VivaTech 2027",
+   "start": "2027-06-16",
+   "end": "2027-06-19",
+   "tbc": false,
+   "city": "Paris",
+   "venue": "Paris Expo Porte de Versailles",
+   "region": "paris",
+   "format": "presentiel",
+   "price": "Payant",
+   "free": false,
+   "url": "https://vivatech.com/",
+   "live": "",
+   "tags": [
+    "Startups",
+    "IA",
+    "Grandes entreprises",
+    "Networking"
+   ],
+   "summary": "11e édition du plus grand salon startups et tech d'Europe. De grandes scènes avec les patrons de la tech et des milliers de startups : idéal pour le réseau et les stages.",
+   "highlights": [
+    "Les keynotes des dirigeants de l'IA",
+    "Des milliers de startups à rencontrer (stage, alternance)",
+    "Le samedi, ouvert au grand public"
+   ],
+   "speakers": [],
+   "tip": "Le pass étudiant était offert en 2026 (carte étudiante demandée à l'entrée). Surveille son retour pour 2027.",
+   "access": [
+    {
+     "k": "student",
+     "free": true,
+     "txt": "0 € · pass étudiant (offert en 2026)",
+     "how": "En 2026, VivaTech offrait aux étudiants l'accès aux 4 jours, sur inscription sur subscribe.vivatech.com avec carte étudiante. L'offre 2027 n'est pas encore ouverte : surveille ce site au printemps.",
+     "src": "https://www.dealabs.com/bons-plans/etudiants-entree-gratuite-au-salon-vivatech-2026-3341766",
+     "checked": "2026-12-03"
+    },
+    {
+     "k": "em",
+     "txt": "Pass offert si l'EM est partenaire",
+     "how": "VivaTech offre des pass étudiants aux écoles partenaires. Demande au BDE ou à la Junior de l'EM ; une école non partenaire peut écrire à contact@vivatechnology.com.",
+     "src": "https://vivatech.com/student",
+     "checked": "2026-12-03"
+    }
+   ],
+   "org": "Publicis Groupe & Les Echos"
+  },
+  {
+   "id": "dais-2027",
+   "name": "Data + AI Summit 2027",
+   "start": "2027-06-21",
+   "end": "2027-06-24",
+   "tbc": false,
+   "city": "En ligne",
+   "venue": "En direct depuis San Francisco",
+   "region": "en-ligne",
+   "format": "en-ligne",
+   "price": "Accès virtuel gratuit (à confirmer)",
+   "free": true,
+   "url": "https://www.databricks.com/dataaisummit",
+   "live": "https://www.databricks.com/dataaisummit",
+   "tags": [
+    "Data",
+    "Agents",
+    "Lakehouse",
+    "MLOps"
+   ],
+   "summary": "Le sommet de Databricks : data engineering, agents IA en production, gouvernance des données. Une partie du contenu est diffusée en ligne.",
+   "highlights": [
+    "Keynotes sur les agents de données",
+    "Sessions MLOps et évaluation de modèles",
+    "Bon complément aux certifs Kaggle et SQL"
+   ],
+   "speakers": [
+    {
+     "name": "Ali Ghodsi",
+     "role": "CEO, Databricks",
+     "st": "habituel"
+    }
+   ],
+   "tip": "En 2026, l'expérience virtuelle (keynotes + sessions) était gratuite. Pas encore confirmé pour 2027.",
+   "access": [
+    {
+     "k": "live",
+     "free": true,
+     "txt": "0 € · accès virtuel (gratuit en 2026)",
+     "how": "Inscription à l'expérience virtuelle sur le site Databricks.",
+     "src": "https://www.databricks.com/dataaisummit/virtual-experience",
+     "checked": "2026-12-03"
+    }
+   ],
+   "org": "Databricks"
+  }
+ ]
+}

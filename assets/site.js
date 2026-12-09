@@ -106,6 +106,16 @@
     }
   });
 
+  // Prénom du visiteur : gardé sous « site:prenom », lu par les démos (demo-store.js) ; on les recharge pour l'appliquer.
+  const champ = document.getElementById('prenom');
+  if (champ) {
+    try { champ.value = localStorage.getItem('site:prenom') || ''; } catch (err) { /* stockage bloqué */ }
+    champ.addEventListener('change', () => {
+      try { localStorage.setItem('site:prenom', champ.value.trim()); } catch (err) { return; }
+      etats.forEach((e) => e.iframe?.contentWindow?.location.reload());
+    });
+  }
+
   function reinitialiser(p) {
     try {
       const prefixe = `demo:${p}:`;

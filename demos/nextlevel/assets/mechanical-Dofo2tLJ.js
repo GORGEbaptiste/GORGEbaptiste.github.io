@@ -1,0 +1,1 @@
+var e={alpha:2,beta:.3},t=[`Run`,`TrailRun`,`VirtualRun`,`Hike`,`Walk`];function n(n,r=e){return t.includes(n.sportType)?(n.distanceM/1e3+n.gainM/100+r.alpha*n.lossM/100)*(1+r.beta*(n.rpe-5)/5):0}export{n,t};

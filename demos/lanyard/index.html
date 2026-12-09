@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanyard</title>
+<script src="/assets/demo-store.js" data-prefixe="lanyard"></script>
+<link rel="stylesheet" href="lanyard.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="index.html#today"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17171a"/><path d="M10.6 8.2v13.6h9" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="23.6" cy="21.8" r="2.6" fill="#ff5a1f"/></svg><span>Lanyard</span></a>
+  <nav class="nav" aria-label="Lanyard" data-tour="menu">
+    <a href="index.html#today" data-v="today"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/></svg><span class="l">Accueil</span><span class="cnt hot" id="c-today"></span></a>
+    <a href="index.html#agenda" data-v="agenda" data-tour="agenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg><span class="l">Agenda</span></a>
+    <a href="talks.html" data-v="talks"><svg viewBox="0 0 24 24"><path d="M12 4v16M8 8v8M16 7v10M4 11v2M20 10v4"/></svg><span class="l">Talks</span></a>
+    <a href="index.html#people" data-v="people" data-tour="reseau"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.7a3.5 3.5 0 0 1 0 6.6M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span class="l">Réseau</span><span class="cnt" id="c-people"></span></a>
+    <a href="index.html#linkedin" data-v="linkedin"><svg viewBox="0 0 24 24"><path d="M5 4.5h14v11H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg><span class="l">Posts</span><span class="cnt" id="c-li"></span></a>
+  </nav>
+  <input class="search" id="q" data-tour="recherche" type="search" placeholder="Rechercher" aria-label="Rechercher" autocomplete="off">
+</div></header>
+<main id="main" aria-live="polite" data-tour="page"><div class="page"><p class="muted">Chargement…</p></div></main>
+<footer class="foot" id="foot"></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const NAT=window.NATIVE_STATE,post=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.save;
+if(NAT)document.documentElement.classList.add("native");
+const MO=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const MOL=["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+const DOW=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+const FMT={presentiel:"Sur place",hybride:"Hybride","en-ligne":"En ligne"};
+const ST={"":"Pas encore",int:"Intéressé",reg:"Inscrit",tix:"Billet OK"};
+const P=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const I={star:P("M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.8l-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z"),ticket:P("M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v10"),
+  people:P("M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.7a3.5 3.5 0 0 1 0 6.6M21.5 20a6.5 6.5 0 0 0-4-6"),
+  send:P("M4 12 20 4l-6 16-3-7z"),mic:P("M12 4v16M8 8v8M16 7v10M4 11v2M20 10v4"),live:P("M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"),
+  bulb:P("M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"),ext:P("M7 17 17 7M8 7h9v9"),go:P("m9 6 6 6-6 6"),back:P("m15 6-6 6 6 6"),
+  cal:P("M3.5 5h17v15.5h-17zM3.5 10h17M8 2.8v4M16 2.8v4"),trash:P("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"),check:P("m5 12 5 5 9-10"),plus:P("M12 5v14M5 12h14")};
+const store0=(k,d)=>(NAT?NAT[k]:store.get("ev-"+k,d))||d;
+const fav=new Set(store0("fav",[])),stat=store0("stat",{}),notes=store0("notes",{}),people=store0("people",{}),posted=store0("posted",{}),seen=store0("seen",{}),mine=store0("mine",{});   // mine: photos you added, per event
+const PH=NAT&&window.webkit.messageHandlers.photo;   // app: writes photo files on this Mac
+const talkRead=new Set(((NAT&&NAT.talks)||store.get("talks-state",{})).read||[]);
+let EV=[],CHECKED="",view="today",sel=null,etab="infos",q="",W="",pf="all";const F=new Set();
+
+const day=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const daysTo=d=>Math.round((d-today())/864e5);
+const phase=e=>{const t=today();return t>e.e?"past":t>=e.s?"live":"soon"};
+const dlabel=e=>{const a=e.s,b=e.e,tb=e.tbc?" (à confirmer)":"";if(+a===+b)return `${a.getDate()} ${MO[a.getMonth()]} ${a.getFullYear()}${tb}`;return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${MO[a.getMonth()]} ${a.getFullYear()}${tb}`:`${a.getDate()} ${MO[a.getMonth()]} – ${b.getDate()} ${MO[b.getMonth()]} ${b.getFullYear()}${tb}`};
+const cd=e=>{const p=phase(e);if(p==="live")return "en cours";if(p==="past")return "passé";const d=daysTo(e.s);return d===0?"aujourd'hui":d===1?"demain":"J-"+d};
+const best=e=>e.access&&e.access.length?e.access[0].txt:e.price;   // access: best option first
+const isReg=id=>stat[id]==="reg"||stat[id]==="tix";
+const tid=(e,f)=>`${e.id}-${f.replace(/^.*\//,"").replace(/\.json$/,"")}`;
+const fday=s=>{const[y,m,d]=s.split("-");return `${+d} ${MO[+m-1]} ${y}`};
+const p2=n=>String(n).padStart(2,"0"),ymd=d=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}`,iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,plus1=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);
+const gcal=e=>"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.name)+"&dates="+ymd(e.s)+"/"+ymd(plus1(e.e))+"&location="+encodeURIComponent(e.venue+", "+e.city)+"&details="+encodeURIComponent(e.summary+"\n\nInscription : "+e.url);
+const outl=e=>"https://outlook.live.com/calendar/0/deeplink/compose?allday=true&subject="+encodeURIComponent(e.name)+"&startdt="+iso(e.s)+"&enddt="+iso(plus1(e.e))+"&location="+encodeURIComponent(e.venue+", "+e.city)+"&body="+encodeURIComponent(e.url);
+const lin=p=>{const org=(p.role||"").includes(",")?" "+p.role.split(",").pop().trim():"";return "https://www.linkedin.com/search/results/people/?keywords="+encodeURIComponent(p.name.replace(/\s*\(.*\)/,"")+org)};
+const ini=n=>n.replace(/\(.*\)/,"").split(/[\s-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const nextEv=()=>{const up=EV.filter(e=>phase(e)!=="past");return up.find(e=>fav.has(e.id)||isReg(e.id))||up[0]};
+
+let saveT;
+const save=()=>{if(NAT&&post){clearTimeout(saveT);saveT=setTimeout(()=>post.postMessage({fav:[...fav],stat,notes,people,posted,seen,mine}),300);return}
+  store.set("ev-fav",[...fav]);store.set("ev-stat",stat);store.set("ev-notes",notes);store.set("ev-people",people);store.set("ev-posted",posted);store.set("ev-seen",seen);store.set("ev-mine",mine)};
+const replace=(o,n)=>{Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,n||{})};
+// The app calls this when it comes back to the front: the widget or the hourly sync may have changed favourites and statuses.
+window.applyNative=s=>{if(!s||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement&&document.activeElement.tagName))return;
+  fav.clear();(s.fav||[]).forEach(x=>fav.add(x));replace(stat,s.stat);replace(notes,s.notes);replace(people,s.people);replace(posted,s.posted);replace(seen,s.seen);replace(mine,s.mine);if(EV.length){seedSpeakers();render()}};
+
+// Speakers of the talks you recorded go to Rencontres once; `seen` remembers them so a deleted contact stays deleted.
+// "Julien Demouth (NVIDIA)" -> {n, o}; "A, B, C" -> three people; the company falls back to the event's speakers list.
+function seedSpeakers(){
+  let added=false;
+  for(const e of EV)for(const t of [...(e.talks||[]),...(e.photos||[])].filter(t=>t.who))for(const raw of t.who.split(/,\s*(?![^()]*\))/)){
+    const m=raw.trim().match(/^(.+?)\s*(?:\((.+)\))?$/);if(!m||!m[1])continue;
+    const n=m[1].trim(),k=e.id+"|"+n;if(seen[k])continue;seen[k]=1;
+    const L=people[e.id]=people[e.id]||[];if(L.some(x=>x.n===n))continue;
+    const o=m[2]||((e.speakers||[]).find(s=>s.name===n)||{}).role||"";
+    L.push({n,o,li:"https://www.linkedin.com/search/results/people/?keywords="+encodeURIComponent(n+(m[2]?" "+m[2]:"")),note:`Intervenant : « ${t.t} »`,done:false,talk:1});added=true;
+  }
+  if(added)save();
+}
+
+/* ---------- Pieces ---------- */
+const starBtn=e=>`<button class="star" type="button" data-fav="${esc(e.id)}" aria-pressed="${fav.has(e.id)}" aria-label="${fav.has(e.id)?"Retirer des favoris":"Ajouter aux favoris"}">${I.star}</button>`;
+const codeChip=a=>`<span class="code">${esc(a.code)}<button type="button" data-copy="${esc(a.code)}" data-lab="Copier">Copier</button></span>`;
+const place=e=>e.region==="paris"?e.city:"En ligne";
+const regTxt=e=>stat[e.id]==="tix"?"Billet en poche":"Inscrit";
+// Calendar tile: month on an orange band, big day number.
+const cal=(e,big)=>`<span class="cal${big?" big":""}" aria-hidden="true"><small>${MO[e.s.getMonth()]}</small><b>${e.s.getDate()}</b>${big?`<span>${DOW[e.s.getDay()].slice(0,3)}.</span>`:""}</span>`;
+const evRow=e=>{const p=phase(e);return `<div class="ev-item${p==="past"?" past":""}"><a class="row" href="#ev-${esc(e.id)}">${cal(e)}<span class="body"><span class="name">${esc(e.name)}</span><span class="meta">${p==="live"?'<b class="live">En cours</b>':esc(cd(e))} · ${esc(place(e))}${e.org?" · "+esc(e.org):""}</span></span>${isReg(e.id)?`<span class="st ok">${I.check}${regTxt(e)}</span>`:""}</a>${starBtn(e)}</div>`};
+
+function todos(){
+  const T=[],up=EV.filter(e=>phase(e)!=="past");
+  EV.filter(e=>phase(e)==="live"&&(fav.has(e.id)||stat[e.id])).forEach(e=>T.push({ic:"live",k:"hot",t:`C'est maintenant : ${e.name}`,s:"Note tes rencontres et enregistre les talks (talk.py)",href:"#ev-"+e.id}));
+  up.filter(e=>phase(e)==="soon"&&fav.has(e.id)&&!isReg(e.id)).forEach(e=>{const c=(e.access||[]).find(a=>a.code);
+    T.push({ic:"ticket",k:"hot",t:`T'inscrire à ${e.name}`,s:`${cd(e)} · ${c?`code ${c.code} : ${c.txt}`:best(e)}`,href:"#ev-"+e.id})});
+  const nP=Object.values(people).flat().filter(p=>!p.done).length;
+  if(nP)T.push({ic:"people",t:`Relancer ${nP} contact${nP>1?"s":""}`,s:"Un message LinkedIn tant que la rencontre est fraîche",href:"#people"});
+  EV.filter(e=>e.post&&!posted[e.id]&&phase(e)!=="soon"&&daysTo(e.e)>-45).forEach(e=>T.push({ic:"send",t:`Publier ton post sur ${e.name}`,s:"Le brouillon est prêt dans Posts",href:"#linkedin"}));
+  const tk=EV.flatMap(e=>(e.talks||[]).map(t=>tid(e,t.f))).filter(i=>!talkRead.has(i)).length;
+  if(tk)T.push({ic:"mic",t:`${tk} talk${tk>1?"s":""} à relire`,s:"Résumés, traductions, transcriptions",href:"talks.html"});
+  return T;
+}
+
+/* ---------- Accueil ---------- */
+function hero(e){
+  if(!e)return `<div class="empty">Plus rien à venir dans l'agenda. Lance /maj-agenda dans Claude Code pour le remettre à jour.</div>`;
+  const p=phase(e),d=daysTo(e.s),a=(e.access||[])[0],reg=isReg(e.id);
+  const when=p==="live"?`En cours · jour ${1-d}`:d===0?"Aujourd'hui":d===1?"Demain":`Dans ${d} jours`;
+  return `<section class="hero">${cal(e,1)}<div class="hero-body">
+  <p class="kick">${when}${e.tbc?" · date à confirmer":""}</p>
+  <h2><a href="#ev-${esc(e.id)}">${esc(e.name)}</a></h2>
+  <p class="where">${esc(dlabel(e))} · ${esc(e.region==="paris"?e.venue+", "+e.city:e.venue)}</p>${e.org?`<p class="where">${esc(e.org)}</p>`:""}
+  <div class="hero-access">${reg?`<span class="st ok">${I.check}${regTxt(e)}</span>`:a&&a.code?codeChip(a)+`<span class="muted">${esc(a.txt)}</span>`:`<span class="free">${esc(best(e))}</span>`}</div>
+  <div class="acts">${reg?"":`<a class="btn primary" href="${esc(a&&a.link||e.url)}">${I.ticket}S'inscrire</a>`}${e.live?`<a class="btn" href="${esc(e.live)}">${I.live}Suivre en ligne</a>`:""}<a class="btn" href="#ev-${esc(e.id)}">Voir l'événement</a></div></div></section>`;
+}
+function vToday(){
+  const t=today(),T=todos(),nx=nextEv(),up=EV.filter(e=>phase(e)!=="past"&&e!==nx).slice(0,5);
+  return `<div class="page"><header class="page-head"><h1>Bonjour</h1><p>${DOW[t.getDay()]} ${t.getDate()} ${MOL[t.getMonth()].toLowerCase()} ${t.getFullYear()}</p></header>
+  <h3>Prochain événement</h3>${hero(nx)}
+  <h3>À faire</h3>${T.length?`<ul class="todo">${T.map(x=>`<li><a href="${esc(x.href)}"><span class="ic${x.k?" "+x.k:""}">${I[x.ic]}</span><span class="t">${esc(x.t)}</span><span class="s">${esc(x.s)}</span><span class="go">${I.go}</span></a></li>`).join("")}</ul>`
+    :`<p class="muted">Rien d'urgent. Mets une étoile aux événements qui t'intéressent pour suivre les inscriptions.</p>`}
+  ${up.length?`<h3>Ensuite <a class="more" href="#agenda">Tout l'agenda ${I.go}</a></h3><div class="list">${up.map(evRow).join("")}</div>`:""}</div>`;
+}
+
+/* ---------- Agenda ---------- */
+function pass(e){
+  if(!F.has("past")&&phase(e)==="past")return false;
+  if(F.has("fav")&&!fav.has(e.id))return false;
+  if(W==="paris"&&e.region!=="paris")return false;
+  if(W==="online"&&e.region==="paris")return false;
+  if(q){const hay=[e.name,e.org||"",e.city,e.venue,e.summary,e.tags.join(" "),e.highlights.join(" "),e.speakers.map(p=>p.name+" "+p.role).join(" ")].join(" ").toLowerCase();if(!q.split(/\s+/).every(w=>hay.includes(w)))return false}
+  return true;
+}
+const chip=(k,l)=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${F.has(k)}">${l}</button>`;
+function vAgenda(){
+  const shown=EV.filter(pass),g={};shown.forEach(e=>{const k=e.s.getFullYear()*12+e.s.getMonth();(g[k]=g[k]||[]).push(e)});
+  return `<div class="page"><header class="page-head"><h1>Agenda</h1><p>${shown.length} événement${shown.length>1?"s":""}${q?` pour « ${esc(q)} »`:""}</p></header>
+  <div class="filters"><div class="seg" role="group" aria-label="Où">${[["","Tout"],["paris","À Paris"],["online","En ligne"]].map(([k,l])=>`<button type="button" data-w="${k}" aria-pressed="${W===k}">${l}</button>`).join("")}</div>
+  <div class="chips" role="group" aria-label="Filtres">${chip("fav","Favoris")}${chip("past","Passés")}</div></div>
+  ${shown.length?Object.keys(g).sort((a,b)=>a-b).map(k=>`<h3 class="month">${MOL[k%12]} ${Math.floor(k/12)}</h3><div class="list">${g[k].map(evRow).join("")}</div>`).join("")
+    :`<div class="empty">Aucun événement avec ces filtres.<br><button class="btn" type="button" id="reset">Tout réafficher</button></div>`}
+  <p class="note">Seulement des événements gratuits pour toi, organisés par des acteurs reconnus : sur place à Paris, ou en ligne quand ça se passe ailleurs.${CHECKED?` Vérifié le ${fday(CHECKED)}.`:""}</p></div>`;
+}
+
+/* ---------- Photos ---------- */
+// Thumbnails open full size in a <dialog>; a click anywhere closes it.
+const gal=(L,cap,num,rm)=>`<div class="gal">${L.map((s,i)=>`<span class="phw"><a class="ph" href="${esc(s)}" data-cap="${esc(cap)}"><img loading="lazy" src="${esc(s)}" alt="${esc(cap)}">${num?`<span class="no">${i+1}</span>`:""}</a>${rm?`<button type="button" class="phx" data-rmph="${esc(rm)}" data-i="${i}" aria-label="Retirer cette photo" title="Retirer">×</button>`:""}</span>`).join("")}</div>`;
+// Photos you add: resized to a JPEG in the page; the app writes it to disk (Application Support/…/photos), the web version keeps it in this browser.
+async function shrink(file,max){const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();
+  const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.85)}finally{URL.revokeObjectURL(u)}}
+async function addPhotos(id,files){const L=mine[id]=mine[id]||[];let bad=0;toast("Ajout des photos…");
+  for(const f of files){try{const d=await shrink(f,PH?1600:1000);
+    if(PH){const name=Date.now().toString(36)+Math.random().toString(36).slice(2,6)+".jpg";await PH.postMessage({ev:id,name,data:d.split(",")[1]});L.push(`mine/${id}/${name}`)}else L.push(d)}catch(e){bad++}}
+  save();render();const n=files.length-bad;toast((n?`${n} photo${n>1?"s":""} ajoutée${n>1?"s":""}. `:"")+(bad?`${bad} illisible${bad>1?"s":""} (format non pris en charge).`:""))}
+const addBtn=id=>`<label class="btn">${I.plus}Ajouter des photos<input type="file" accept="image/*" multiple hidden data-addph="${esc(id)}"></label>`;
+function lb(src,cap){let d=document.getElementById("lb");if(!d){d=document.createElement("dialog");d.id="lb";d.onclick=()=>d.close();document.body.append(d)}d.innerHTML=`<img src="${esc(src)}" alt=""><p>${esc(cap)}</p>`;d.showModal()}
+let toastT;
+function toast(m){let d=$("toast");if(!d){d=document.createElement("div");d.id="toast";d.setAttribute("role","status");document.body.append(d)}d.textContent=m;d.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>d.classList.remove("on"),3500)}
+// Post block, shown in the event page and in Posts.
+function postBlock(e){return `<div class="post">${esc(e.post)}</div>${(e.postPhotos||[]).length?`<p class="muted" style="margin:16px 0 8px">Photos à joindre, dans cet ordre :</p>${gal(e.postPhotos,"Photo du post",1)}`:""}<div class="acts"><button class="btn primary" type="button" data-copy="${esc(e.post)}" data-lab="Copier le post">Copier le post</button><a class="btn" href="https://www.linkedin.com/feed/?shareActive=true">${I.ext}Ouvrir LinkedIn</a><button class="btn quiet" type="button" data-posted="${esc(e.id)}">${posted[e.id]?"Marquer non publié":`${I.check}Marquer publié`}</button></div>`}
+
+/* ---------- Event page: header, then tabs Infos · Talks · Photos · Post · Réseau ---------- */
+function vEvent(e){
+  if(!e)return `<div class="page"><div class="empty">Cet événement n'est plus dans l'agenda.<br><a class="btn" href="#agenda">Retour à l'agenda</a></div></div>`;
+  const s=stat[e.id]||"",p=phase(e),L=people[e.id]||[],tk=e.talks||[];
+  const pg=[...tk.filter(t=>t.ph).map(t=>({c:t.who.replace(/\s*\(.*?\)/g,"")+" · "+t.t,ph:t.ph})),...(e.photos||[]).map(g=>({c:g.t,ph:g.ph}))];
+  const my=mine[e.id]||[],nph=pg.reduce((n,g)=>n+g.ph.length,0)+my.length;
+  const tabs=[["infos","Infos"],...(tk.length?[["talks","Talks",tk.length]]:[]),["photos","Photos",nph],...(e.post?[["post","Post"]]:[]),["people","Réseau",L.length]];
+  if(!tabs.some(t=>t[0]===etab))etab="infos";
+  const P={
+    infos:()=>`<p class="lead">${esc(e.summary)}</p>
+      <div class="facts"><div><span>Quand</span><b>${esc(dlabel(e))}</b></div><div><span>${e.region==="paris"?"Où":"Comment suivre"}</span><b>${esc(e.venue)}</b>${e.region==="paris"?`<br>${esc(e.city)}`:""}</div><div><span>Prix pour toi</span><b>${esc(best(e))}</b></div></div>
+      ${e.tip?`<div class="tip">${I.bulb}<span>${esc(e.tip)}</span></div>`:""}
+      <section><h3>Mon statut</h3><div class="seg" role="group" aria-label="Mon statut">${Object.entries(ST).map(([k,v])=>`<button type="button" data-st="${k}" data-id="${esc(e.id)}" aria-pressed="${s===k}">${v}</button>`).join("")}</div></section>
+      ${(e.access||[]).length?`<section><h3>Y aller sans payer</h3><ul class="access">${e.access.map(a=>`<li class="${a.free?"free":""}"><div class="head"><span class="kind${a.free?" ok":a.code?" hot":""}">${a.free?"Gratuit":a.code?"Code":"Réduit"}</span>${esc(a.txt)}</div><p>${esc(a.how)}</p>${a.code?`<div class="codebar">${codeChip(a)}${a.link?`<a class="btn primary" href="${esc(a.link)}">${I.ticket}Billetterie avec le code</a>`:""}</div><p class="faint small">Donné par ${esc(a.by)}. Peut ne plus marcher si le partenaire a épuisé ses places.</p>`:""}<div class="src"><a href="${esc(a.src)}">Source</a>${a.checked?` · vérifié le ${fday(a.checked)}`:""}</div></li>`).join("")}</ul></section>`:""}
+      ${e.highlights.length?`<section><h3>À ne pas rater</h3><ul class="bul">${e.highlights.map(h=>`<li>${esc(h)}</li>`).join("")}</ul></section>`:""}
+      <section><h3>Intervenants</h3>${e.speakers.length?`<div class="people-grid">${e.speakers.map(x=>`<a class="person" href="${esc(lin(x))}" title="Chercher ${esc(x.name)} sur LinkedIn"><span class="av">${esc(ini(x.name))}</span><span class="n">${esc(x.name)}<small>${esc(x.role)} · ${esc(x.st)}</small></span></a>`).join("")}</div>`:`<p class="muted">Pas encore publiés : ils apparaîtront sur <a href="${esc(e.url)}">le site officiel</a>.</p>`}</section>
+      <section><h3><label for="n-${esc(e.id)}">Mes notes</label></h3><textarea class="field" id="n-${esc(e.id)}" data-note="${esc(e.id)}" placeholder="Talks à voir, personnes à rencontrer, questions…">${esc(notes[e.id]||"")}</textarea></section>`,
+    talks:()=>`<ul class="talk-links">${tk.map(t=>`<li><a href="talks.html#talk-${esc(tid(e,t.f))}"><b>${esc(t.t)}</b><span>${esc(t.who)} · ${esc(t.when)}${talkRead.has(tid(e,t.f))?" · relu":""}</span></a></li>`).join("")}</ul>`,
+    photos:()=>`<div class="acts" style="margin:0 0 8px">${addBtn(e.id)}</div>${nph?"":`<p class="muted">Ajoute les photos prises sur place : slides, scène, rencontres.</p>`}${my.length?`<h3>Ajoutées par toi</h3>${gal(my,"Ma photo · "+e.name,0,e.id)}`:""}${pg.map(g=>`<h3>${esc(g.c)}</h3>${gal(g.ph,g.c)}`).join("")}`,
+    post:()=>`${posted[e.id]?`<p class="st ok" style="margin:0 0 12px">${I.check}Publié</p>`:""}${postBlock(e)}${(e.postTalks||[]).length?`<h3>Ces talks mériteraient leur propre post</h3><ul class="talk-links">${e.postTalks.map(x=>{const t=tk.find(t=>t.f===x.f);return t?`<li><a href="talks.html#talk-${esc(tid(e,x.f))}"><b>${esc(t.t)}</b><span>${esc(x.why)}</span></a></li>`:""}).join("")}</ul>`:""}`,
+    people:()=>`${L.length?`<ul class="contacts">${L.map((x,i)=>contact(e.id,x,i)).join("")}</ul>`:`<p class="muted">Note ici chaque personne rencontrée : nom, entreprise, de quoi vous avez parlé.</p>`}<h3>Ajouter quelqu'un</h3>${addForm(e.id)}`};
+  return `<article class="page ev"><a class="back" href="#agenda">${I.back}Agenda</a>
+  <header class="ev-head">${cal(e,1)}<div><p class="eyebrow">${p==="live"?'<b class="live">En cours</b>':esc(cd(e))} · ${FMT[e.format]}${e.tbc?" · date à confirmer":""}</p><h1>${esc(e.name)}</h1>${e.org?`<p class="org">Organisé par <b>${esc(e.org)}</b></p>`:""}</div>${starBtn(e)}</header>
+  <div class="acts">${p==="past"||isReg(e.id)?"":`<a class="btn primary" href="${esc(((e.access||[]).find(x=>x.link)||{}).link||e.url)}">${I.ticket}S'inscrire</a>`}${isReg(e.id)?`<span class="st ok">${I.check}${regTxt(e)}</span>`:""}${e.live?`<a class="btn" href="${esc(e.live)}">${I.live}Suivre en ligne</a>`:""}<a class="btn quiet" href="${esc(gcal(e))}">${I.cal}Google Agenda</a><a class="btn quiet" href="${esc(outl(e))}">${I.cal}Outlook</a></div>
+  <nav class="subtabs" role="tablist">${tabs.map(([k,l,n])=>`<button role="tab" type="button" data-et="${k}" aria-selected="${etab===k}">${l}${n?`<span class="n">${n}</span>`:""}</button>`).join("")}</nav>
+  <div class="panel" role="tabpanel">${P[etab]()}</div></article>`;
+}
+// Note to send with a LinkedIn connection request (events.json "invites", by speaker name; 200 characters max, the free-account limit).
+const invite=(id,x)=>{const m=((EV.find(e=>e.id===id)||{}).invites||{})[x.n];return m?`<div class="invite"><p>${esc(m)}</p><div class="acts"><button class="btn" type="button" data-copy="${esc(m)}" data-lab="Copier le message">Copier le message</button><span class="faint small">${m.length}/200 · à coller dans « Ajouter une note » en l'invitant</span></div></div>`:""};
+const contact=(id,x,i)=>`<li class="contact${x.done?" done":""}"><span class="av">${esc(ini(x.n))}</span><div><span class="n">${esc(x.n)}</span>${x.o?` <span class="o">· ${esc(x.o)}</span>`:""}</div><div class="x"><a class="btn quiet" href="${esc(x.li||lin({name:x.n,role:x.o?", "+x.o:""}))}" title="Trouver sur LinkedIn">LinkedIn</a><button class="btn" type="button" data-pd="${esc(id)}" data-i="${i}">${x.done?`${I.check}Relancé`:"À relancer"}</button><button class="btn quiet" type="button" data-px="${esc(id)}" data-i="${i}" aria-label="Supprimer ${esc(x.n)}">${I.trash}</button></div>${x.note?`<div class="note">${esc(x.note)}</div>`:""}${invite(id,x)}</li>`;
+const addForm=(id,opts)=>`<form class="addp" data-pa="${esc(id)}">${opts?`<select class="field" name="ev" aria-label="Événement">${opts}</select>`:""}<input class="field" name="n" placeholder="Nom" required aria-label="Nom"><input class="field" name="o" placeholder="Entreprise, rôle" aria-label="Entreprise, rôle"><input class="field" name="li" type="url" placeholder="Lien LinkedIn (facultatif)" aria-label="Lien LinkedIn"><input class="field" name="note" placeholder="De quoi on a parlé" aria-label="Note"><button class="btn primary">Ajouter</button></form>`;
+
+/* ---------- Réseau ---------- */
+const pOpen=new Set();   // events opened in Réseau (closed by default)
+document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.pk;if(k)e.target.open?pOpen.add(k):pOpen.delete(k)},true);
+function vPeople(){
+  const ids=Object.keys(people).filter(k=>(people[k]||[]).length),evs=ids.map(id=>EV.find(e=>e.id===id)||{id,name:id,s:new Date(0)}).sort((a,b)=>b.s-a.s);
+  const all=ids.flatMap(k=>people[k]),todo=all.filter(p=>!p.done).length;
+  const cand=EV.filter(e=>phase(e)!=="soon"||daysTo(e.s)<=1).sort((a,b)=>b.s-a.s).slice(0,12);
+  const list=evs.map(e=>{const L=people[e.id].map((x,i)=>[x,i]).filter(([x])=>pf==="all"||!x.done);const td=L.filter(([x])=>!x.done).length;return L.length?`<details class="fold card-fold" data-pk="${esc(e.id)}"${pOpen.has(e.id)?" open":""}><summary><b>${esc(e.name)}</b><span class="c">${L.length} contact${L.length>1?"s":""}${td?` · ${td} à relancer`:""}</span></summary><ul class="contacts">${L.map(([x,i])=>contact(e.id,x,i)).join("")}</ul></details>`:""}).join("");
+  return `<div class="page"><header class="page-head"><h1>Réseau</h1><p>${all.length} contact${all.length>1?"s":""} · ${todo} à relancer</p></header>
+  <div class="filters"><div class="seg" role="group" aria-label="Filtre"><button type="button" data-pf="all" aria-pressed="${pf==="all"}">Tous</button><button type="button" data-pf="todo" aria-pressed="${pf==="todo"}">À relancer</button></div></div>
+  ${list||`<div class="empty">${all.length?"Tout le monde a été relancé.":"Personne pour l'instant. Pendant un événement, note ici chaque personne rencontrée : nom, entreprise, de quoi vous avez parlé."}</div>`}
+  <h3>Ajouter quelqu'un</h3>${addForm("",cand.map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join(""))}</div>`;
+}
+
+/* ---------- Posts: every LinkedIn post written after an event, newest first ---------- */
+function vLinkedin(){
+  const L=EV.filter(e=>e.post||(phase(e)!=="soon"&&isReg(e.id))).sort((a,b)=>b.s-a.s),todo=L.filter(e=>e.post&&!posted[e.id]).length;
+  return `<div class="page"><header class="page-head"><h1>Posts</h1><p>${todo?`${todo} post${todo>1?"s":""} à publier sur LinkedIn`:"Tout est publié"}</p></header>
+  ${L.map(e=>`<section class="li-card"><div class="li-head"><a href="#ev-${esc(e.id)}"><b>${esc(e.name)}</b></a><span class="st${e.post&&posted[e.id]?" ok":e.post?" hot":""}">${e.post?posted[e.id]?I.check+"Publié":"À publier":"À écrire"}</span></div><p class="muted li-when">${esc(dlabel(e))}</p>
+  ${e.post?postBlock(e):`<p class="muted">Pas encore de post. Demande à Claude : « Écris mon post LinkedIn sur ${esc(e.name)} », avec tes photos et tes talks.</p>`}
+  ${(mine[e.id]||[]).length?`<h3>Tes photos ajoutées</h3>${gal(mine[e.id],"Ma photo · "+e.name)}`:""}</section>`).join("")||`<div class="empty">Après chaque événement, ton post LinkedIn apparaîtra ici.</div>`}</div>`;
+}
+
+function bar(){
+  const v=view==="event"?"agenda":view;
+  document.querySelectorAll(".nav a[data-v]").forEach(a=>a.setAttribute("aria-current",a.dataset.v===v?"page":"false"));
+  $("c-today").textContent=todos().length||"";
+  $("c-people").textContent=Object.values(people).flat().filter(p=>!p.done).length||"";
+  $("c-li").textContent=EV.filter(e=>e.post&&!posted[e.id]).length||"";
+}
+function render(){
+  bar();
+  $("main").innerHTML=view==="agenda"?vAgenda():view==="event"?vEvent(EV.find(x=>x.id===sel)):view==="people"?vPeople():view==="linkedin"?vLinkedin():vToday();
+}
+function route(){
+  const h=location.hash,m=h.match(/^#ev-([a-z0-9-]+)$/),before=view+sel;
+  if(m){view="event";if(sel!==m[1])etab="infos";sel=m[1]}
+  else{sel=null;view=h==="#agenda"?"agenda":h==="#people"?"people":h==="#linkedin"?"linkedin":"today"}
+  render();
+  if(view+sel!==before)scrollTo(0,0);
+  document.title=view==="event"?(EV.find(e=>e.id===sel)||{}).name+" · Lanyard":"Lanyard";
+}
+
+/* ---------- Events ---------- */
+document.addEventListener("click",ev=>{
+  const t=ev.target;
+  const rp=t.closest("[data-rmph]");if(rp){const id=rp.dataset.rmph,L=mine[id]||[],s=L[+rp.dataset.i];if(s==null||!confirm("Retirer cette photo ?"))return;
+    if(PH&&s.startsWith("mine/"))PH.postMessage({del:s}).catch(()=>{});L.splice(+rp.dataset.i,1);if(!L.length)delete mine[id];save();render();return}
+  const ph=t.closest("a.ph");if(ph){ev.preventDefault();lb(ph.getAttribute("href"),ph.dataset.cap);return}
+  const cp=t.closest("[data-copy]");
+  if(cp){const txt=cp.dataset.copy,lab=cp.dataset.lab||"Copier",done=()=>{cp.textContent="Copié ✓";setTimeout(()=>cp.textContent=lab,1500)};
+    const fb=()=>{const a=document.createElement("textarea");a.value=txt;document.body.append(a);a.select();document.execCommand("copy");a.remove();done()};
+    navigator.clipboard?navigator.clipboard.writeText(txt).then(done,fb):fb();return}
+  const et=t.closest("[data-et]");if(et){etab=et.dataset.et;render();return}
+  const st=t.closest("[data-fav]");if(st){ev.preventDefault();const id=st.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);save();render();return}
+  const sb=t.closest("[data-st]");if(sb){const id=sb.dataset.id;if(sb.dataset.st){stat[id]=sb.dataset.st;fav.add(id)}else delete stat[id];save();render();return}
+  const pd=t.closest("[data-pd]"),px=t.closest("[data-px]");
+  if(pd||px){const b=pd||px,id=b.dataset.pd||b.dataset.px,i=+b.dataset.i,L=people[id]||[];if(!L[i])return;
+    if(pd)L[i].done=!L[i].done;else if(confirm(`Supprimer ${L[i].n} ?`)){L.splice(i,1);if(!L.length)delete people[id]}else return;save();render();return}
+  const ps=t.closest("[data-posted]");if(ps){const id=ps.dataset.posted;posted[id]?delete posted[id]:posted[id]=true;save();render();return}
+  const w=t.closest("[data-w]");if(w){W=w.dataset.w;render();return}
+  const f=t.closest("[data-f]");if(f){F.has(f.dataset.f)?F.delete(f.dataset.f):F.add(f.dataset.f);render();return}
+  const pf0=t.closest("[data-pf]");if(pf0){pf=pf0.dataset.pf;render();return}
+  if(t.id==="reset"){F.clear();W="";q="";$("q").value="";render();return}
+});
+document.addEventListener("change",ev=>{const i=ev.target.closest&&ev.target.closest("[data-addph]");if(i&&i.files.length){addPhotos(i.dataset.addph,[...i.files]);i.value=""}});
+document.addEventListener("input",ev=>{const t=ev.target;
+  // The search box sits in the top bar: typing anywhere shows the matching events in Agenda.
+  if(t.id==="q"){q=t.value.trim().toLowerCase();if(view!=="agenda")location.hash="#agenda";else render();return}
+  if(t.dataset&&t.dataset.note!==undefined){const v=t.value;if(v.trim())notes[t.dataset.note]=v;else delete notes[t.dataset.note];save()}});
+document.addEventListener("submit",ev=>{const f=ev.target;if(f.dataset.pa===undefined)return;ev.preventDefault();const v=k=>(f.elements[k]?f.elements[k].value:"").trim(),id=f.dataset.pa||v("ev");
+  if(!v("n")||!id)return;(people[id]=people[id]||[]).push({n:v("n"),o:v("o"),li:/^https:\/\/([a-z]+\.)?linkedin\.com\//.test(v("li"))?v("li"):"",note:v("note"),done:false});save();render();
+  const nf=document.querySelector(`form[data-pa="${CSS.escape(f.dataset.pa)}"] [name=n]`);if(nf)nf.focus()});
+document.addEventListener("keydown",ev=>{
+  if(ev.metaKey||ev.ctrlKey||ev.altKey)return;
+  if(ev.key==="Escape"&&ev.target.id==="q"){ev.target.value=q="";render();ev.target.blur();return}
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName))return;
+  if(ev.key==="/"){ev.preventDefault();$("q").focus();return}
+  // ← → : previous / next event from the event page.
+  if(view==="event"&&(ev.key==="ArrowLeft"||ev.key==="ArrowRight")){const L=EV.filter(pass),i=L.findIndex(e=>e.id===sel),n=L[i+(ev.key==="ArrowRight"?1:-1)];
+    if(n){ev.preventDefault();location.hash="#ev-"+n.id}}
+});
+addEventListener("hashchange",route);
+
+fetch("events.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
+  EV=j.events.concat(NAT&&NAT.luma||[]).map(e=>({...e,s:day(e.start),e:day(e.end)})).sort((a,b)=>a.s-b.s);
+  CHECKED=j.checked||"";
+  seedSpeakers();
+  $("foot").textContent=NAT?"Favoris partagés avec le widget. Tout reste sur ce Mac.":"Version web : tes favoris et notes restent dans ce navigateur.";
+  route();
+  setInterval(()=>{if(view==="today")render()},60000);
+}).catch(()=>{$("main").innerHTML=`<div class="page"><div class="empty">La liste des événements n'a pas pu être chargée. Relance l'app ; si ça continue, lance ./build.sh install.</div></div>`});
+}
+</script>
+<script src="/assets/tour.js"></script>
+</body>
+</html>

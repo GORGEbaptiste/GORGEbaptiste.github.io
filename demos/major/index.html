@@ -1035,7 +1035,7 @@
 <input type="file" id="importInput" accept="application/json,.json" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="demo-store.js"></script>
+<script src="/assets/demo-store.js" data-prefixe="major"></script>
 <script src="study-data.js"></script>
 <script>
   // =====================================================================
@@ -1478,7 +1478,7 @@
     }
     const gap = proj.avg != null ? proj.avg - target : null;
     html += '<header class="t-head"><div><div class="eyebrow">' + new Date().toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long' }) + ' · ' + weekLine + '</div>'
-      + '<h2 class="t-greet">' + greet + ', <em>guest</em>.</h2>'
+      + '<h2 class="t-greet">' + greet + ', <em>' + (window.demoPrenom || 'guest') + '</em>.</h2>'
       + '<a class="t-goal" href="#/grades">' + ic('trophy', 15) + '<span>Target <b>' + target + '</b>/20</span><i></i><span>Projected <b>' + (proj.avg != null ? proj.avg.toFixed(2) : '—') + '</b></span><i></i>'
       + (gap != null ? '<span class="' + (gap >= 0 ? 'up' : 'down') + '">' + (gap >= 0 ? '+' + gap.toFixed(2) + ' ahead' : Math.abs(gap).toFixed(2) + ' to go') + '</span>' : '<span>add your grades</span>') + ic('right', 13) + '</a></div>'
       + cd + '</header>';

@@ -71,7 +71,7 @@ for (const p of existe('demos') ? readdirSync(join(RACINE, 'demos')) : []) {
 
 // 5. Confidentialité.
 const INTERDITS = [
-  [/(?:\+33\s?|\b0)[67](?:[ .-]?\d{2}){4}\b/, 'numéro de téléphone portable'],
+  [/(?:\+33\s?|(?<![\w.])0)[67](?:[ .-]?\d{2}){4}(?!\d)/, 'numéro de téléphone portable'], // pas « .0773993808 » (constante de Three.js)
   [/[\w.+-]+@gmail\.com/i, 'adresse Gmail'],
   [/\b[a-z]{20}\.supabase\.co\b/, 'adresse de projet Supabase réelle'],
   [/eyJhbGciOi[\w-]{10,}/, 'jeton (JWT)'],
