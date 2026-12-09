@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo d'exemple</title>
+<style>
+  body { margin: 0; font: 18px/1.5 system-ui, sans-serif; background: #f4f6fb; color: #111; display: grid; place-content: center; min-height: 100vh; gap: 18px; text-align: center; }
+  button { font: inherit; padding: 10px 22px; border-radius: 10px; border: 0; background: #3b6cff; color: #fff; cursor: pointer; }
+  .bandeau { position: fixed; top: 0; left: 0; right: 0; padding: 6px; background: #fff3c4; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1 data-tour="titre">Démo d'exemple</h1>
+<p data-tour="compteur">Clics : <b id="n">0</b></p>
+<button data-tour="bouton" id="plus">+1</button>
+<script>
+  // Contrat : toutes les clés sous « demo:exemple: ». Stockage bloqué → mémoire + bandeau.
+  const CLE = 'demo:exemple:clics';
+  let memoire = 0, stockage = true;
+  try { localStorage.setItem(CLE + ':test', '1'); localStorage.removeItem(CLE + ':test'); } catch (e) { stockage = false; }
+  if (!stockage) document.body.insertAdjacentHTML('afterbegin', '<div class="bandeau">Navigation privée : votre progression ne sera pas gardée.</div>');
+  const lire = () => stockage ? +(localStorage.getItem(CLE) || 0) : memoire;
+  const ecrire = (v) => stockage ? localStorage.setItem(CLE, v) : (memoire = v);
+  const afficher = () => (document.getElementById('n').textContent = lire());
+  document.getElementById('plus').onclick = () => { ecrire(lire() + 1); afficher(); };
+  afficher();
+</script>
+<script src="/assets/tour.js"></script>
+</body>
+</html>

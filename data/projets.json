@@ -1,0 +1,138 @@
+{
+ "nextlevel": {
+  "nom": "NextLevel",
+  "demo": false,
+  "trace": false,
+  "resume": {
+   "fr": "Appli de coaching trail : deux coachs IA proposent, du code testé vérifie et tranche. Les calculs (charge, forme, allures) ne passent jamais par l'IA.",
+   "en": "Trail-running coaching app: two AI coaches propose, tested code checks and decides. Calculations (load, fitness, paces) never go through the AI."
+  },
+  "capot": {
+   "couches": [
+    {
+     "fr": "Interface React 19 · cartes MapLibre · relief Three.js · PWA",
+     "en": "React 19 UI · MapLibre maps · Three.js terrain · PWA"
+    },
+    {
+     "fr": "Logique métier TypeScript testée : charge, forme, allures",
+     "en": "Tested TypeScript domain logic: load, fitness, paces"
+    },
+    {
+     "fr": "Supabase : PostgreSQL avec sécurité par ligne, fonctions Edge (Deno)",
+     "en": "Supabase: PostgreSQL with row-level security, Edge Functions (Deno)"
+    },
+    {
+     "fr": "Coach IA : proposition → garde-fous codés → décision",
+     "en": "AI coach: proposal → coded guardrails → decision"
+    }
+   ],
+   "code": "// supabase/functions/_shared/core/guard.ts — garde-fou appliqué à chaque plan proposé par l'IA\nfor (let m = firstMonday; m <= last; m = addDays(m, 7)) {\n  const { done, planned, total } = weekParts(m)\n  const max = Math.max(prev * (1 + GUARD.maxWeeklyIncrease), prev + GUARD.smallBaseMargin)\n  if (planned > 0 && total > max + 1e-9) {\n    const already = done > 0 ? ` (dont ${done.toFixed(1)} déjà faits : il reste ${Math.max(0, max - done).toFixed(1)} à planifier)` : ''\n    out.push(`Semaine du ${fr(m)} : ${total.toFixed(1)} km-effort${already}, maximum ${max.toFixed(1)} (+10 % sur la semaine précédente).`)\n  }\n  prev = Math.max(total, prev * 0.6) // une semaine allégée ne fait pas tout repartir de zéro",
+   "tests": {
+    "fr": "169 tests Vitest sur 33 fichiers, plus une grille d'examens qui rejoue les coachs après chaque changement de consignes.",
+    "en": "169 Vitest tests across 33 files, plus an exam grid that replays the coaches after every prompt change."
+   }
+  }
+ },
+ "major": {
+  "nom": "Major",
+  "demo": false,
+  "trace": false,
+  "resume": {
+   "fr": "Plateforme de révision en une seule page HTML : fiches, quiz à répétition espacée, examens blancs et un journal hebdo d'actualités écrit par un agent IA.",
+   "en": "Revision platform in a single HTML page: flashcards, spaced-repetition quizzes, mock exams and a weekly news digest written by an AI agent."
+  },
+  "capot": {
+   "couches": [
+    {
+     "fr": "Une page HTML, JavaScript sans framework",
+     "en": "One HTML page, framework-free JavaScript"
+    },
+    {
+     "fr": "Service Worker : fonctionne hors connexion",
+     "en": "Service Worker: works offline"
+    },
+    {
+     "fr": "Cloudflare Worker + D1 (SQL) + KV pour la synchronisation",
+     "en": "Cloudflare Worker + D1 (SQL) + KV for sync"
+    },
+    {
+     "fr": "Agent Python hebdomadaire → filtre automatique → journal",
+     "en": "Weekly Python agent → automatic filter → digest"
+    }
+   ],
+   "code": "// index-v2.html — boîtes de Leitner\nconst BOX_DAYS = [0, 1, 3, 7, 14, 30];\nfunction recordAnswer(c, q, ok, early) {\n  const id = quizId(c, q), r = Object.assign({ box:0, right:0, wrong:0 }, QS[id]);\n  if (ok) { r.right++; if (!early) { r.box = Math.min(5, (r.box || 0) + 1); r.due = addDays(BOX_DAYS[r.box]); } }\n  else { r.wrong++; r.box = 0; r.due = addDays(1); }\n  r.last = ok; r.u = Date.now(); QS[id] = r; saveQS();",
+   "tests": {
+    "fr": "Test de fumée jsdom : les 11 écrans s'affichent sans erreur. Tests Python pour l'agent du journal.",
+    "en": "jsdom smoke test: all 11 screens render without errors. Python tests for the digest agent."
+   }
+  }
+ },
+ "lanyard": {
+  "nom": "Lanyard",
+  "demo": false,
+  "trace": false,
+  "resume": {
+   "fr": "Widget et app macOS natifs qui listent les événements tech & IA gratuits à Paris, avec rappels et résumé IA des conférences enregistrées.",
+   "en": "Native macOS widget and app listing free tech & AI events in Paris, with reminders and AI summaries of recorded talks."
+  },
+  "capot": {
+   "couches": [
+    {
+     "fr": "Widget SwiftUI dans un panneau AppKit flottant",
+     "en": "SwiftUI widget in a floating AppKit panel"
+    },
+    {
+     "fr": "sync.py lancé chaque heure par launchd",
+     "en": "sync.py run hourly by launchd"
+    },
+    {
+     "fr": "events.json : une seule source de vérité",
+     "en": "events.json: a single source of truth"
+    },
+    {
+     "fr": "transcribe.swift (sur l'appareil) → talk.py → résumé IA",
+     "en": "transcribe.swift (on device) → talk.py → AI summary"
+    }
+   ],
+   "code": "# build.sh — compile sans Xcode, puis refuse d'installer si un auto-test échoue\nrm -rf build\nmkdir -p \"$APP/Contents/MacOS\" \"$APP/Contents/Resources\"\nswiftc -O -sdk \"$SDK\" -target arm64-apple-macos26.0 -parse-as-library \\\n  Events.swift App.swift -o \"$APP/Contents/MacOS/$EXE\"\npython3 -c \"import json; json.load(open('events.json'))\" || { echo \"events.json invalide\"; exit 1; }\n…\n\"$APP/Contents/MacOS/$EXE\" --selftest\n…\npython3 sync.py --test\npython3 talk.py --test",
+   "tests": {
+    "fr": "Auto-tests intégrés au binaire (--selftest) et tests des scripts Python, lancés à chaque compilation.",
+    "en": "Self-tests built into the binary (--selftest) and Python script tests, run on every build."
+   }
+  }
+ },
+ "certifs": {
+  "nom": "Parcours Certifs IA",
+  "demo": false,
+  "trace": false,
+  "resume": {
+   "fr": "Widget de bureau qui suit un parcours de 23 certifications IA sur 5 niveaux, compilé sans Xcode en moins de 500 lignes de Swift.",
+   "en": "Desktop widget tracking a path of 23 AI certifications over 5 levels, built without Xcode in under 500 lines of Swift."
+  },
+  "capot": {
+   "couches": [
+    {
+     "fr": "NSPanel flottant, présent sur tous les bureaux",
+     "en": "Floating NSPanel, on every desktop"
+    },
+    {
+     "fr": "Vue SwiftUI : 5 niveaux, 23 certifications",
+     "en": "SwiftUI view: 5 levels, 23 certifications"
+    },
+    {
+     "fr": "Progression enregistrée localement",
+     "en": "Progress stored locally"
+    },
+    {
+     "fr": "Compilé par swiftc via build.sh",
+     "en": "Built by swiftc via build.sh"
+    }
+   ],
+   "code": "// App.swift — un widget « comme ceux d'Apple », posé sur le bureau\n// Just above the desktop icons, below every normal window: where Apple's widgets live.\npanel.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)) + 1)\npanel.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]\npanel.hidesOnDeactivate = false\npanel.becomesKeyOnlyIfNeeded = true",
+   "tests": {
+    "fr": "Compilation vérifiée par build.sh ; l'appli est utilisée chaque jour.",
+    "en": "Build checked by build.sh; the app is used daily."
+   }
+  }
+ }
+}

@@ -1,0 +1,5 @@
+[
+ {"cible": "[data-tour=\"titre\"]", "texte": {"fr": "Une démo factice qui sert à vérifier le contrat avec le portfolio.", "en": "A dummy demo used to check the contract with the portfolio."}},
+ {"cible": "[data-tour=\"bouton\"]", "texte": {"fr": "Cliquez : le compteur est enregistré dans votre navigateur.", "en": "Click: the counter is stored in your browser."}},
+ {"cible": "[data-tour=\"compteur\"]", "texte": {"fr": "« Réinitialiser » le remet à zéro.", "en": "“Reset” sets it back to zero."}}
+]

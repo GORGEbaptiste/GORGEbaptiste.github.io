@@ -4,175 +4,194 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baptiste Gorgé · Portfolio</title>
-<meta name="description" content="Étudiant en M2 Digital Strategy & Innovation (EM Normandie). Je conçois et mets en ligne des applications avec l'IA. Recherche un stage de fin d'études en développement / IA.">
-<style>
-  :root {
-    --bg: #f7f8fa; --card: #fff; --ink: #0d1117; --muted: #57606a; --line: #d8dee4;
-    --accent: #0a6cff; --accent-soft: #e7f0ff;
-    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0d1117; --card: #161b22; --ink: #e6edf3; --muted: #9198a1; --line: #30363d;
-            --accent: #4c9bff; --accent-soft: #10243f; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--font); }
-  a { color: var(--accent); }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
-  header { padding: 88px 0 56px; }
-  .tag { font: 13px var(--mono); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
-  h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.02; letter-spacing: -.03em; margin: 12px 0 20px; }
-  .lead { font-size: 20px; color: var(--muted); max-width: 680px; margin: 0 0 28px; }
-  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line);
-         color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; background: var(--card); }
-  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .btn:hover { border-color: var(--accent); }
-  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  section { padding: 40px 0; }
-  h2 { font-size: 28px; letter-spacing: -.02em; margin: 0 0 8px; }
-  .sub { color: var(--muted); margin: 0 0 28px; }
-  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
-  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px;
-          display: flex; flex-direction: column; }
-  .card h3 { font-size: 22px; margin: 6px 0 4px; letter-spacing: -.01em; }
-  .card .what { color: var(--muted); margin: 0 0 14px; }
-  .card ul { margin: 0 0 16px; padding-left: 20px; }
-  .card li { margin: 4px 0; }
-  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 16px; padding: 0; list-style: none; }
-  .stack li { font: 12px var(--mono); background: var(--accent-soft); color: var(--accent);
-              padding: 3px 9px; border-radius: 6px; margin: 0; }
-  .links { display: flex; gap: 16px; font-weight: 600; font-size: 15px; }
-  .how { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .how div { border-top: 2px solid var(--ink); padding-top: 12px; }
-  .how b { display: block; margin-bottom: 4px; }
-  .how p { margin: 0; color: var(--muted); font-size: 15px; }
-  .cv { display: grid; gap: 8px 24px; grid-template-columns: 170px 1fr; }
-  .cv dt { font: 14px var(--mono); color: var(--muted); padding-top: 2px; }
-  .cv dd { margin: 0 0 12px; }
-  @media (max-width: 600px) { .cv { grid-template-columns: 1fr; } .cv dd { margin-bottom: 18px; } }
-  footer { padding: 48px 0 72px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); margin-top: 40px; }
-</style>
+<meta name="description" content="Étudiant en M2 Digital Strategy & Innovation. Je conçois et mets en ligne des applications avec l'IA. Essayez mes projets en direct, comme avec un compte test.">
+<meta name="theme-color" content="#07090d">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="wrap">
+<div class="progression" hidden><i></i></div>
 
-<header>
-  <div class="tag">Portfolio · recherche de stage de fin d'études</div>
+<nav class="barre">
+  <a class="logo mono" href="#haut">bg<span>.</span></a>
+  <div class="liens">
+    <a href="#projets" data-i18n="nav.projets">Projets</a>
+    <a href="#methode" data-i18n="nav.methode">Méthode</a>
+    <a href="#parcours" data-i18n="nav.parcours">Parcours</a>
+  </div>
+  <button class="langue mono" type="button" aria-label="Changer de langue / Switch language">FR · <b>EN</b></button>
+</nav>
+
+<header id="haut" class="hero">
+  <div class="tag mono" data-i18n="hero.tag">Portfolio · recherche de stage de fin d'études</div>
   <h1>Baptiste Gorgé</h1>
-  <p class="lead">Étudiant en M2 Digital Strategy &amp; Innovation à l'EM Normandie (Paris). Je conçois des applications
-    utiles et je les mets en ligne en pilotant des agents IA, de la spécification aux tests.
-    Je cherche un <strong>stage de fin d'études en développement / IA</strong>.</p>
+  <p class="lead" data-i18n-html="hero.lead">Étudiant en M2 Digital Strategy &amp; Innovation. Je conçois des applications utiles et je les mets en ligne en pilotant des agents IA, de la spécification aux tests. Je cherche un <strong>stage de fin d'études en développement / IA</strong>.</p>
+  <p class="essai mono" data-i18n="hero.essai">› Chaque projet ci-dessous tourne en direct. Cliquez, testez, cassez : c'est un compte de démonstration, vos essais restent dans votre navigateur.</p>
   <div class="btns">
-    <a class="btn primary" href="#projets">Voir les projets</a>
+    <button class="btn primaire" type="button" data-action="soixante" data-i18n="hero.60">Vue recruteur · 60 s</button>
+    <a class="btn" href="#projets" data-i18n="hero.voir">Voir les projets</a>
     <a class="btn" href="https://github.com/GORGEbaptiste">GitHub</a>
     <a class="btn" href="https://www.linkedin.com/in/baptiste-gorg%C3%A9">LinkedIn</a>
-    <a class="btn" href="mailto:baptiste.gorge07@em-normandie.fr">Me contacter</a>
   </div>
 </header>
 
-<section id="projets">
-  <h2>Projets</h2>
-  <p class="sub">Quatre applications que j'utilise tous les jours, construites de bout en bout.</p>
-  <div class="grid">
+<main id="projets">
 
-    <article class="card">
-      <div class="tag">Appli web · coaching sportif · IA</div>
-      <h3>NextLevel</h3>
-      <p class="what">Une appli de coaching trail avec deux coachs IA qui suivent chaque sortie et adaptent le plan d'entraînement.</p>
-      <ul>
-        <li>Coachs IA encadrés par des garde-fous codés : +10 % de volume par semaine au plus, arrêt immédiat en cas de signal médical</li>
-        <li>Les calculs (charge, forme, allures) sont faits par du code testé ; l'IA interprète, elle ne calcule jamais</li>
-        <li>169 tests automatisés sur la logique métier, et une grille d'examens pour vérifier le comportement des coachs après chaque changement de consignes</li>
-        <li>Cartes IGN, relief 3D et boucles en forêt calculées à la distance et au dénivelé de la séance</li>
-      </ul>
-      <ul class="stack"><li>React 19</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li><li>MapLibre</li><li>Three.js</li><li>Vitest</li><li>Cloudflare</li><li>PWA</li></ul>
-      <div class="links"><a href="https://github.com/GORGEbaptiste/nextlevel-trail">Code</a></div>
-    </article>
+<section class="projet" id="nextlevel" data-p="nextlevel" data-device="iphone">
+  <div class="texte">
+    <div class="tag mono" data-i18n="nl.tag">01 · Appli web · coaching sportif · IA</div>
+    <h2>NextLevel</h2>
+    <p class="accroche" data-i18n="nl.accroche">Une appli de coaching trail avec deux coachs IA qui suivent chaque sortie et adaptent le plan d'entraînement.</p>
+    <ul class="points">
+      <li data-i18n="nl.p1">Coachs IA encadrés par des garde-fous codés : +10 % de volume par semaine au plus, arrêt immédiat en cas de signal médical</li>
+      <li data-i18n="nl.p2">Les calculs (charge, forme, allures) sont faits par du code testé ; l'IA interprète, elle ne calcule jamais</li>
+      <li data-i18n="nl.p3">Cartes IGN, relief 3D et boucles calculées à la distance et au dénivelé de la séance</li>
+    </ul>
+    <dl class="chiffres">
+      <div><dd>169</dd><dt data-i18n="nl.c1">tests automatisés</dt></div>
+      <div><dd>2</dd><dt data-i18n="nl.c2">coachs IA encadrés</dt></div>
+      <div><dd>3D</dd><dt data-i18n="nl.c3">cartes et relief</dt></div>
+    </dl>
+    <ul class="stack mono"><li>React 19</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li><li>MapLibre</li><li>Three.js</li><li>Vitest</li><li>PWA</li></ul>
+    <div class="actions">
+      <button type="button" data-action="tour" data-i18n="act.tour">▶ Visite guidée</button>
+      <button type="button" data-action="capot" data-i18n="act.capot">Sous le capot</button>
+      <button type="button" data-action="agent" data-i18n="act.agent">Voir l'agent</button>
+      <button type="button" data-action="plein" data-i18n="act.plein">Plein écran</button>
+      <button type="button" data-action="reset" data-i18n="act.reset">Réinitialiser</button>
+      <a href="etude.html?p=nextlevel" data-i18n="act.etude">Étude de cas</a>
+      <a href="https://github.com/GORGEbaptiste/nextlevel-trail" data-i18n="act.code">Code</a>
+    </div>
+  </div>
+  <div class="appareil"></div>
+</section>
 
-    <article class="card">
-      <div class="tag">Plateforme d'apprentissage · IA</div>
-      <h3>Major</h3>
-      <p class="what">Ma plateforme de révision du M2 : chaque support de cours devient fiches, quiz et questions d'examen.</p>
-      <ul>
-        <li>Révisions quotidiennes par répétition espacée (boîtes de Leitner), radar de maîtrise par notion</li>
-        <li>Cockpit de notes : moyenne pondérée, alertes sous 10/20, écart à l'objectif</li>
-        <li>Journal hebdo d'actualités relié aux cours, généré par un agent IA et vérifié par un filtre automatique</li>
-        <li>Installable sur iPhone et Mac, synchronisée, utilisable hors connexion</li>
-      </ul>
-      <ul class="stack"><li>JavaScript</li><li>Cloudflare Workers</li><li>D1</li><li>KV</li><li>Service Worker</li><li>Python</li><li>Claude Code</li></ul>
-      <div class="links"><a href="https://github.com/GORGEbaptiste/major">Code</a></div>
-    </article>
+<section class="projet" id="major" data-p="major" data-device="mac">
+  <div class="texte">
+    <div class="tag mono" data-i18n="mj.tag">02 · Plateforme d'apprentissage · IA</div>
+    <h2>Major</h2>
+    <p class="accroche" data-i18n="mj.accroche">Ma plateforme de révision du M2 : chaque support de cours devient fiches, quiz et questions d'examen.</p>
+    <ul class="points">
+      <li data-i18n="mj.p1">Révisions quotidiennes par répétition espacée (boîtes de Leitner), radar de maîtrise par notion</li>
+      <li data-i18n="mj.p2">Journal hebdo d'actualités relié aux cours, généré par un agent IA et vérifié par un filtre automatique</li>
+      <li data-i18n="mj.p3">Installable sur iPhone et Mac, synchronisée, utilisable hors connexion</li>
+    </ul>
+    <dl class="chiffres">
+      <div><dd>11</dd><dt data-i18n="mj.c1">écrans testés</dt></div>
+      <div><dd>5</dd><dt data-i18n="mj.c2">boîtes de révision</dt></div>
+      <div><dd>0</dd><dt data-i18n="mj.c3">réseau requis</dt></div>
+    </dl>
+    <ul class="stack mono"><li>JavaScript</li><li>Cloudflare Workers</li><li>D1</li><li>KV</li><li>Service Worker</li><li>Python</li></ul>
+    <div class="actions">
+      <button type="button" data-action="tour" data-i18n="act.tour">▶ Visite guidée</button>
+      <button type="button" data-action="capot" data-i18n="act.capot">Sous le capot</button>
+      <button type="button" data-action="agent" data-i18n="act.agent">Voir l'agent</button>
+      <button type="button" data-action="plein" data-i18n="act.plein">Plein écran</button>
+      <button type="button" data-action="reset" data-i18n="act.reset">Réinitialiser</button>
+      <a href="etude.html?p=major" data-i18n="act.etude">Étude de cas</a>
+      <a href="https://github.com/GORGEbaptiste/major" data-i18n="act.code">Code</a>
+    </div>
+  </div>
+  <div class="appareil"></div>
+</section>
 
-    <article class="card">
-      <div class="tag">App macOS · veille IA</div>
-      <h3>Lanyard</h3>
-      <p class="what">Un widget de bureau et une app macOS qui affichent les prochains événements tech &amp; IA gratuits à Paris.</p>
-      <ul>
-        <li>Badge « Liquid Glass » posé sur le bureau, fiches détaillées avec intervenants et ajout au calendrier</li>
-        <li>Synchronisation horaire avec Luma et rappels J-14, J-7, J-2 pour les événements suivis</li>
-        <li>Enregistrement d'une conférence → transcription sur l'appareil → résumé par IA, en une commande</li>
-      </ul>
-      <ul class="stack"><li>Swift</li><li>SwiftUI</li><li>AppKit</li><li>Python</li><li>Speech</li><li>launchd</li></ul>
-      <div class="links"><a href="https://github.com/GORGEbaptiste/lanyard">Code</a></div>
-    </article>
+<section class="projet" id="lanyard" data-p="lanyard" data-device="mac">
+  <div class="texte">
+    <div class="tag mono" data-i18n="ly.tag">03 · App macOS · veille IA</div>
+    <h2>Lanyard</h2>
+    <p class="accroche" data-i18n="ly.accroche">Un widget de bureau et une app macOS qui affichent les prochains événements tech &amp; IA gratuits à Paris.</p>
+    <ul class="points">
+      <li data-i18n="ly.p1">Badge « Liquid Glass » posé sur le bureau, fiches avec intervenants et ajout au calendrier</li>
+      <li data-i18n="ly.p2">Synchronisation horaire et rappels J-14, J-7, J-2 pour les événements suivis</li>
+      <li data-i18n="ly.p3">Conférence enregistrée → transcription sur l'appareil → résumé par IA, en une commande</li>
+    </ul>
+    <dl class="chiffres">
+      <div><dd>1 h</dd><dt data-i18n="ly.c1">entre deux synchros</dt></div>
+      <div><dd>3</dd><dt data-i18n="ly.c2">rappels par événement</dt></div>
+      <div><dd>100 %</dd><dt data-i18n="ly.c3">transcription locale</dt></div>
+    </dl>
+    <ul class="stack mono"><li>Swift</li><li>SwiftUI</li><li>AppKit</li><li>Python</li><li>Speech</li><li>launchd</li></ul>
+    <div class="actions">
+      <button type="button" data-action="tour" data-i18n="act.tour">▶ Visite guidée</button>
+      <button type="button" data-action="capot" data-i18n="act.capot">Sous le capot</button>
+      <button type="button" data-action="agent" data-i18n="act.agent">Voir l'agent</button>
+      <button type="button" data-action="plein" data-i18n="act.plein">Plein écran</button>
+      <button type="button" data-action="reset" data-i18n="act.reset">Réinitialiser</button>
+      <a href="etude.html?p=lanyard" data-i18n="act.etude">Étude de cas</a>
+      <a href="https://github.com/GORGEbaptiste/lanyard" data-i18n="act.code">Code</a>
+    </div>
+  </div>
+  <div class="appareil"></div>
+</section>
 
-    <article class="card">
-      <div class="tag">Widget macOS · formation</div>
-      <h3>Parcours Certifs IA</h3>
-      <p class="what">Un widget de bureau pour suivre un parcours de certifications IA, niveau par niveau (N1 à N5).</p>
-      <ul>
-        <li>Carte compacte qui se déroule d'un clic, certifications cochées sur place</li>
-        <li>Compilé avec les seuls outils en ligne de commande d'Apple, sans Xcode, en moins de 500 lignes</li>
-        <li>Lancé à l'ouverture de session, présent sur tous les bureaux</li>
-      </ul>
-      <ul class="stack"><li>Swift</li><li>SwiftUI</li><li>AppKit</li><li>macOS 26</li></ul>
-      <div class="links"><a href="https://github.com/GORGEbaptiste/parcours-certifs-ia">Code</a></div>
-    </article>
+<section class="projet" id="certifs" data-p="certifs" data-device="mac">
+  <div class="texte">
+    <div class="tag mono" data-i18n="pc.tag">04 · Widget macOS · formation</div>
+    <h2>Parcours Certifs IA</h2>
+    <p class="accroche" data-i18n="pc.accroche">Un widget de bureau pour suivre un parcours de certifications IA, niveau par niveau.</p>
+    <ul class="points">
+      <li data-i18n="pc.p1">Carte compacte qui se déroule d'un clic, certifications cochées sur place</li>
+      <li data-i18n="pc.p2">Compilé avec les seuls outils en ligne de commande d'Apple, sans Xcode</li>
+      <li data-i18n="pc.p3">Lancé à l'ouverture de session, présent sur tous les bureaux</li>
+    </ul>
+    <dl class="chiffres">
+      <div><dd>23</dd><dt data-i18n="pc.c1">certifications</dt></div>
+      <div><dd>5</dd><dt data-i18n="pc.c2">niveaux</dt></div>
+      <div><dd>&lt;500</dd><dt data-i18n="pc.c3">lignes de Swift</dt></div>
+    </dl>
+    <ul class="stack mono"><li>Swift</li><li>SwiftUI</li><li>AppKit</li><li>macOS 26</li></ul>
+    <div class="actions">
+      <button type="button" data-action="tour" data-i18n="act.tour">▶ Visite guidée</button>
+      <button type="button" data-action="capot" data-i18n="act.capot">Sous le capot</button>
+      <button type="button" data-action="agent" data-i18n="act.agent">Voir l'agent</button>
+      <button type="button" data-action="plein" data-i18n="act.plein">Plein écran</button>
+      <button type="button" data-action="reset" data-i18n="act.reset">Réinitialiser</button>
+      <a href="etude.html?p=certifs" data-i18n="act.etude">Étude de cas</a>
+      <a href="https://github.com/GORGEbaptiste/parcours-certifs-ia" data-i18n="act.code">Code</a>
+    </div>
+  </div>
+  <div class="appareil"></div>
+</section>
 
+</main>
+
+<section id="methode" class="bloc">
+  <div class="tag mono" data-i18n="me.tag">Méthode</div>
+  <h2 data-i18n="me.titre">Je construis avec des agents IA, avec méthode.</h2>
+  <div class="methode">
+    <div><b data-i18n="me.1t">Spécifier d'abord</b><p data-i18n="me.1">Un document de conception validé partie par partie avant d'écrire le code.</p></div>
+    <div><b data-i18n="me.2t">Séparer calcul et jugement</b><p data-i18n="me.2">Les chiffres viennent de code testé ; l'IA ne fait que les interpréter.</p></div>
+    <div><b data-i18n="me.3t">Tester le comportement</b><p data-i18n="me.3">Tests unitaires, tests de fumée et grilles d'examens pour les agents IA.</p></div>
+    <div><b data-i18n="me.4t">Livrer et utiliser</b><p data-i18n="me.4">Chaque projet tourne en production et me sert chaque jour.</p></div>
   </div>
 </section>
 
-<section>
-  <h2>Ma façon de travailler</h2>
-  <p class="sub">Je construis avec des agents IA (Claude Code), avec méthode.</p>
-  <div class="how">
-    <div><b>Spécifier d'abord</b><p>Un document de conception validé partie par partie avant d'écrire le code.</p></div>
-    <div><b>Séparer calcul et jugement</b><p>Les chiffres viennent de code testé ; l'IA ne fait que les interpréter.</p></div>
-    <div><b>Tester le comportement</b><p>Tests unitaires, tests de fumée et grilles d'examens pour les agents IA.</p></div>
-    <div><b>Livrer et utiliser</b><p>Chaque projet tourne en production et me sert chaque jour.</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>Parcours</h2>
+<section id="parcours" class="bloc">
+  <div class="tag mono" data-i18n="cv.tag">Parcours</div>
   <dl class="cv">
-    <dt>2022 – 2027</dt>
-    <dd><strong>EM Normandie</strong>, Programme Grande École (Bac +5)<br>
-      M2 Digital Strategy &amp; Innovation, management de l'IA · année à Oxford</dd>
-    <dt>2025</dt>
-    <dd><strong>Assistant de direction, finance opérationnelle</strong>, S.A.S. JBG Marguerite<br>
-      Indicateurs financiers, tableaux de bord de performance, suivi de trésorerie</dd>
-    <dt>2024</dt>
-    <dd><strong>Organisateur d'événements</strong>, RedEvening &amp; Adrénaline (Hublack Group)<br>
-      Événements automobiles, billetterie en ligne, site web</dd>
-    <dt>2023</dt>
-    <dd><strong>Ventes B2B</strong>, Shadow (cloud computing)<br>
-      Veille concurrentielle SaaS, refonte des offres Pro et Entreprise</dd>
-    <dt>Langues</dt>
-    <dd>Français (natif) · Anglais bilingue (TOEIC 820)</dd>
+    <dt class="mono">2022 – 2027</dt>
+    <dd><strong>EM Normandie</strong>, <span data-i18n="cv.emn">Programme Grande École (Bac +5)</span><br><span class="dim" data-i18n="cv.emn2">M2 Digital Strategy &amp; Innovation, management de l'IA · année à Oxford</span></dd>
+    <dt class="mono">2025</dt>
+    <dd><strong data-i18n="cv.jbg">Assistant de direction, finance opérationnelle</strong>, S.A.S. JBG Marguerite<br><span class="dim" data-i18n="cv.jbg2">Indicateurs financiers, tableaux de bord de performance, suivi de trésorerie</span></dd>
+    <dt class="mono">2024</dt>
+    <dd><strong data-i18n="cv.red">Organisateur d'événements</strong>, RedEvening &amp; Adrénaline (Hublack Group)<br><span class="dim" data-i18n="cv.red2">Événements automobiles, billetterie en ligne, site web</span></dd>
+    <dt class="mono">2023</dt>
+    <dd><strong data-i18n="cv.sh">Ventes B2B</strong>, Shadow (cloud computing)<br><span class="dim" data-i18n="cv.sh2">Veille concurrentielle SaaS, refonte des offres Pro et Entreprise</span></dd>
+    <dt class="mono" data-i18n="cv.lt">Langues</dt>
+    <dd data-i18n="cv.l">Français (natif) · Anglais bilingue (TOEIC 820)</dd>
   </dl>
 </section>
 
-<footer>
-  Baptiste Gorgé · Paris ·
-  <a href="https://www.linkedin.com/in/baptiste-gorg%C3%A9">LinkedIn</a> ·
-  <a href="https://github.com/GORGEbaptiste">GitHub</a> ·
+<footer class="bloc pied">
+  <span>Baptiste Gorgé · Paris</span>
+  <a href="https://www.linkedin.com/in/baptiste-gorg%C3%A9">LinkedIn</a>
+  <a href="https://github.com/GORGEbaptiste">GitHub</a>
   <a href="mailto:baptiste.gorge07@em-normandie.fr">baptiste.gorge07@em-normandie.fr</a>
+  <span class="dim mono" data-i18n="pied.note">Données des démos fictives · aucun cookie</span>
 </footer>
 
-</div>
+<script src="assets/i18n.js"></script>
+<script src="assets/sous-capot.js"></script>
+<script src="assets/trace.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>

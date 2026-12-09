@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étude de cas · Baptiste Gorgé</title>
+<meta name="theme-color" content="#07090d">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .etude { max-width: 760px; margin: 0 auto; padding: 70px 24px 90px; }
+  .etude h2 { font-size: 26px; margin-top: 44px; }
+  .etude p { color: #c3cad8; }
+  .retour { font-size: 15px; text-decoration: none; }
+</style>
+</head>
+<body>
+<nav class="barre">
+  <a class="logo mono" href="./">bg<span>.</span></a>
+  <a class="retour" href="./" data-i18n="et.retour">← Retour au portfolio</a>
+  <button class="langue mono" type="button" aria-label="Changer de langue / Switch language" style="margin-left:auto">FR · <b>EN</b></button>
+</nav>
+<article class="etude">
+  <div class="tag mono">Étude de cas · Case study</div>
+  <h1 id="nom">…</h1>
+  <p class="lead" id="resume"></p>
+  <p class="essai mono" id="bientot" hidden data-i18n="et.bientot">L'étude de cas complète est en cours d'écriture. Voici le résumé.</p>
+  <div id="parties">
+    <section data-partie="probleme"><h2 data-i18n="et.probleme">Problème</h2><p></p></section>
+    <section data-partie="contraintes"><h2 data-i18n="et.contraintes">Contraintes</h2><p></p></section>
+    <section data-partie="choix"><h2 data-i18n="et.choix">Choix techniques</h2><p></p></section>
+    <section data-partie="echecs"><h2 data-i18n="et.echecs">Ce qui n'a pas marché</h2><p></p></section>
+    <section data-partie="resultats"><h2 data-i18n="et.resultats">Résultats</h2><p></p></section>
+    <section data-partie="referais"><h2 data-i18n="et.referais">Ce que je referais</h2><p></p></section>
+  </div>
+</article>
+<script src="assets/i18n.js"></script>
+<script>
+  (async () => {
+    const p = new URLSearchParams(location.search).get('p');
+    const P = await fetch('data/projets.json').then((r) => r.json());
+    const d = P[p];
+    if (!d) { location.replace('./'); return; }
+    const rendre = () => {
+      const l = I18N.lang, e = d.etude?.[l] || {};
+      document.getElementById('nom').textContent = d.nom;
+      document.getElementById('resume').textContent = d.resume[l];
+      document.title = `${d.nom} · ${l === 'fr' ? 'Étude de cas' : 'Case study'}`;
+      let pleines = 0;
+      document.querySelectorAll('[data-partie]').forEach((s) => {
+        const txt = e[s.dataset.partie];
+        s.hidden = !txt; if (txt) pleines++;
+        s.querySelector('p').textContent = txt || '';
+      });
+      document.getElementById('bientot').hidden = pleines > 0;
+    };
+    if (document.readyState === 'loading') await new Promise((r) => document.addEventListener('DOMContentLoaded', r));
+    rendre();
+    document.addEventListener('langue', rendre);
+  })();
+</script>
+</body>
+</html>
